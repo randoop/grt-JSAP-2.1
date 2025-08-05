@@ -6,6 +6,7 @@
 
 package com.martiansoftware.jsap;
 
+import org.checkerframework.dataflow.qual.Impure;
 import java.util.Properties;
 
 /**
@@ -31,6 +32,7 @@ public abstract class PropertyStringParser extends StringParser {
      * specified Properties.
      * @param properties the new properties for this PropertyStringParser.
      */
+    @Impure
     private void setProperties(Properties properties) {
         this.properties = properties;
     }
@@ -41,6 +43,7 @@ public abstract class PropertyStringParser extends StringParser {
      * @return the internal Properties object.  If none is currently defined, a
      * new Properties object is created.
      */
+    @Impure
     private Properties getProperties() {
         if (properties == null) {
             setProperties(new Properties());
@@ -54,6 +57,7 @@ public abstract class PropertyStringParser extends StringParser {
      * @param value the value to associated with the specified key.
      * @see java.util.Properties#setProperty(String,String)
      */
+    @Impure
     public void setProperty(String key, String value) {
         Properties properties = getProperties();
         properties.setProperty(key, value);
@@ -68,6 +72,7 @@ public abstract class PropertyStringParser extends StringParser {
      * such
      * property exists.
      */
+    @Impure
     public String getProperty(String key) {
         return (getProperties().getProperty(key));
     }
@@ -79,6 +84,7 @@ public abstract class PropertyStringParser extends StringParser {
      * @param defaultValue the default value to return if no such property exists
      * @return the requested property, or the specified default value if no such property exists.
      */
+    @Impure
     public String getProperty(String key, String defaultValue) {
     	String result = getProperty(key);
     	return (result == null ? defaultValue : result);

@@ -5,6 +5,9 @@
  */
 
 package com.martiansoftware.jsap;
+import org.checkerframework.dataflow.qual.SideEffectFree;
+import org.checkerframework.dataflow.qual.Impure;
+import org.checkerframework.dataflow.qual.Pure;
 
 /**
  * An option that implements the Flagged interface.  A flagged option is
@@ -42,6 +45,8 @@ public class FlaggedOption extends Option implements Flagged {
      * Creates a new FlaggedOption with the specified unique ID.
      * @param id the unique ID for this FlaggedOption.
      */
+    @SideEffectFree
+    @Impure
     public FlaggedOption(String id) {
         super(id);
     }
@@ -60,6 +65,7 @@ public class FlaggedOption extends Option implements Flagged {
      * JSAP.NO_LONGFLAG for none).
      * @param help the help text for this option (may be set to {@link JSAP#NO_HELP} for none).
      */
+    @Impure
     public FlaggedOption(
         String id,
         StringParser stringParser,
@@ -90,6 +96,7 @@ public class FlaggedOption extends Option implements Flagged {
      * @param longFlag the long flag for this option (may be set to
      * JSAP.NO_LONGFLAG for none).
      */
+    @Impure
     public FlaggedOption(
         String id,
         StringParser stringParser,
@@ -107,6 +114,7 @@ public class FlaggedOption extends Option implements Flagged {
      * @param shortFlag the short flag for this FlaggedOption.
      * @return the modified FlaggedOption
      */
+    @Impure
     public FlaggedOption setShortFlag(char shortFlag) {
         enforceParameterLock();
         this.shortFlag = shortFlag;
@@ -121,6 +129,7 @@ public class FlaggedOption extends Option implements Flagged {
      * has no short flag, the
      * return value will be equal to JSAP.NO_SHORTFLAG.
      */
+    @Pure
     public char getShortFlag() {
         return (shortFlag);
     }
@@ -133,6 +142,7 @@ public class FlaggedOption extends Option implements Flagged {
      * has no short flag, the
      * return value will be null.
      */
+    @Pure
     public Character getShortFlagCharacter() {
         return (
             (shortFlag == JSAP.NO_SHORTFLAG) ? null : new Character(shortFlag));
@@ -144,6 +154,7 @@ public class FlaggedOption extends Option implements Flagged {
      * @param longFlag the long flag for this FlaggedOption.
      * @return the modified FlaggedOption
      */
+    @Impure
     public FlaggedOption setLongFlag(String longFlag) {
         enforceParameterLock();
         this.longFlag = longFlag;
@@ -155,6 +166,7 @@ public class FlaggedOption extends Option implements Flagged {
      * @param usageName the name to use, or null if the id should be used (default)
      * @return the modified FlaggedOption
      */
+    @Impure
     public FlaggedOption setUsageName(String usageName) {
     	_setUsageName(usageName);
     	return (this);
@@ -168,6 +180,7 @@ public class FlaggedOption extends Option implements Flagged {
      * no long flag, the return
      * value will be equal to JSAP.NO_LONGFLAG.
      */
+    @Pure
     public String getLongFlag() {
         return (longFlag);
     }
@@ -184,6 +197,7 @@ public class FlaggedOption extends Option implements Flagged {
      * allowed.
      * @return the modified FlaggedOption
      */
+    @Impure
     public FlaggedOption setAllowMultipleDeclarations(
         boolean allowMultipleDeclarations) {
         enforceParameterLock();
@@ -198,6 +212,7 @@ public class FlaggedOption extends Option implements Flagged {
      * for this FlaggedOption.
      * @see #setAllowMultipleDeclarations(boolean)
      */
+    @Pure
     public boolean allowMultipleDeclarations() {
         return (allowMultipleDeclarations);
     }
@@ -207,6 +222,7 @@ public class FlaggedOption extends Option implements Flagged {
      * @return syntax instructions for this FlaggedOption based upon its current
      * configuration.
      */
+    @Impure
     public String getSyntax() {
         StringBuffer result = new StringBuffer();
         if (!required()) {
@@ -244,6 +260,7 @@ public class FlaggedOption extends Option implements Flagged {
      * @param isList if true, this Option is a list.
      * @return the modified FlaggedOption
      */
+    @Impure
     public FlaggedOption setList(boolean isList) {
         super.internalSetList(isList);
         return (this);
@@ -255,6 +272,7 @@ public class FlaggedOption extends Option implements Flagged {
      * @param listSeparator the list separator for this Option.
      * @return the modified FlaggedOption
      */
+    @Impure
     public FlaggedOption setListSeparator(char listSeparator) {
         super.internalSetListSeparator(listSeparator);
         return (this);
@@ -266,6 +284,7 @@ public class FlaggedOption extends Option implements Flagged {
      * @param required if true, this Option will be required.
      * @return the modified FlaggedOption
      */
+    @Impure
     public FlaggedOption setRequired(boolean required) {
         super.internalSetRequired(required);
         return (this);
@@ -278,6 +297,7 @@ public class FlaggedOption extends Option implements Flagged {
      * @param defaultValues the default values for this parameter.
      * @see #setDefault(String)
      */
+    @Impure
     public FlaggedOption setDefault(String[] defaultValues) {
     	_setDefault(defaultValues);
     	return (this);
@@ -294,6 +314,7 @@ public class FlaggedOption extends Option implements Flagged {
      * @param defaultValue the default value for this parameter.
      * @see #setDefault(String)
      */
+    @Impure
     public FlaggedOption setDefault(String defaultValue) {
     	_setDefault(defaultValue);
     	return (this);
@@ -307,6 +328,7 @@ public class FlaggedOption extends Option implements Flagged {
      * @see com.martiansoftware.jsap.StringParser
      * @return the modified FlaggedOption
      */
+    @Impure
     public FlaggedOption setStringParser(StringParser stringParser) {
         super.internalSetStringParser(stringParser);
         return (this);

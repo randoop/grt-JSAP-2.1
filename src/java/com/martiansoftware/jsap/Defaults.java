@@ -6,6 +6,9 @@
 
 package com.martiansoftware.jsap;
 
+import org.checkerframework.dataflow.qual.SideEffectFree;
+import org.checkerframework.dataflow.qual.Pure;
+import org.checkerframework.dataflow.qual.Impure;
 import java.util.HashMap;
 import java.util.Iterator;
 
@@ -26,6 +29,7 @@ public class Defaults {
     /**
      *  Creates a new, empty Defaults object.
      */
+    @Impure
     public Defaults() {
         defaults = new HashMap();
     }
@@ -38,6 +42,7 @@ public class Defaults {
      * value is the default.
      * @param defaultValue the new default value for the specified parameter.
      */
+    @Impure
     public void setDefault(String paramID, String defaultValue) {
         String[] newArray = new String[1];
         newArray[0] = defaultValue;
@@ -52,6 +57,7 @@ public class Defaults {
      * values are the defaults.
      * @param defaultValue the new default values for the specified parameter.
      */
+    @Impure
     public void setDefault(String paramID, String[] defaultValue) {
         defaults.put(paramID, defaultValue);
     }
@@ -63,6 +69,7 @@ public class Defaults {
      * value is an additional default.
      * @param defaultValue the default value to add to the specified parameter.
      */
+    @Impure
     public void addDefault(String paramID, String defaultValue) {
         String[] newArray = new String[1];
         newArray[0] = defaultValue;
@@ -76,6 +83,7 @@ public class Defaults {
      * value is an additional default.
      * @param defaultValue the default values to add to the specified parameter.
      */
+    @Impure
     public void addDefault(String paramID, String[] defaultValue) {
         String[] curDefault = getDefault(paramID);
         if (curDefault == null) {
@@ -102,6 +110,7 @@ public class Defaults {
      * value is the default.
      * @param defaultValue the new default value for the specified parameter.
      */
+    @Impure
     protected void setDefaultIfNeeded(String paramID, String defaultValue) {
         if (!defaults.containsKey(paramID)) {
             setDefault(paramID, defaultValue);
@@ -115,6 +124,7 @@ public class Defaults {
      * value is the default.
      * @param defaultValue the new default values for the specified parameter.
      */
+    @Impure
     protected void setDefaultIfNeeded(String paramID, String[] defaultValue) {
         if (!defaults.containsKey(paramID)) {
             setDefault(paramID, defaultValue);
@@ -129,6 +139,7 @@ public class Defaults {
      * @return an array of the default values defined for the parameter with
      * the specified ID, or null if no default values are defined.
      */
+    @Pure
     public String[] getDefault(String paramID) {
         return ((String[]) defaults.get(paramID));
     }
@@ -140,6 +151,7 @@ public class Defaults {
      * defined in this Defaults object.
      * @see java.util.Iterator
      */
+    @SideEffectFree
     public Iterator idIterator() {
         return (defaults.keySet().iterator());
     }

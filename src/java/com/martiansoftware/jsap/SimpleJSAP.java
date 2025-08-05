@@ -6,6 +6,8 @@
 
 package com.martiansoftware.jsap;
 
+import org.checkerframework.dataflow.qual.Pure;
+import org.checkerframework.dataflow.qual.Impure;
 import java.util.Iterator;
 import java.util.List;
 
@@ -53,6 +55,7 @@ public class SimpleJSAP extends JSAP {
 	 * @param parameter an array of parameters, which will be registered for you, or <code>null</code>.
 	 */
 
+	@Impure
 	public SimpleJSAP( final String name, final String explanation, final Parameter[] parameter ) throws JSAPException {
 		super();
 
@@ -73,6 +76,7 @@ public class SimpleJSAP extends JSAP {
 	 * @param explanation a wordy explanation of the command, or <code>null</code> for no explanation.
 	 */
 
+	@Impure
 	public SimpleJSAP( final String name, final String explanation ) throws JSAPException {
 		this( name, explanation, null );
 	}
@@ -82,16 +86,19 @@ public class SimpleJSAP extends JSAP {
 	 * @param name the name of the command for which help will be printed.
 	 */
 
+	@Impure
 	public SimpleJSAP( final String name ) throws JSAPException {
 		this( name, null );
 	}
 	
+	@Impure
 	public JSAPResult parse( String arg ) {
 		JSAPResult jsapResult = super.parse( arg );
 		messagePrinted = printMessageIfUnsuccessfulOrHelpRequired( jsapResult );
 		return jsapResult;
 	}
 
+	@Impure
 	public JSAPResult parse( String[] arg ) {
 		JSAPResult jsapResult = super.parse( arg );
 		messagePrinted = printMessageIfUnsuccessfulOrHelpRequired( jsapResult );
@@ -104,6 +111,7 @@ public class SimpleJSAP extends JSAP {
 	 * @return true if some message has been printed (i.e., if there was an error or a help request).
 	 */
 	
+	@Impure
 	private boolean printMessageIfUnsuccessfulOrHelpRequired( final JSAPResult jsapResult ) {
 		if ( ! ( jsapResult.success() ) || jsapResult.getBoolean( "help" ) ) {
 
@@ -142,6 +150,7 @@ public class SimpleJSAP extends JSAP {
 	 * 
 	 * @return the current screen width.
 	 */
+	@Pure
 	public int getScreenWidth() {
 		return screenWidth;
 	}
@@ -151,6 +160,7 @@ public class SimpleJSAP extends JSAP {
 	 * @return this simple JSAP.
 	 */
 	
+	@Impure
 	public SimpleJSAP setScreenWidth( final int screenWidth ) {
 		this.screenWidth = screenWidth;
 		return this;
@@ -161,6 +171,7 @@ public class SimpleJSAP extends JSAP {
 	 * @return true if the last parsing caused a message to be printed.
 	 */
 	
+	@Pure
 	public boolean messagePrinted() {
 		return messagePrinted;
 	}

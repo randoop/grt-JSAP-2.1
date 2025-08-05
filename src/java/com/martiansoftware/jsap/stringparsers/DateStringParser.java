@@ -6,6 +6,7 @@
 
 package com.martiansoftware.jsap.stringparsers;
 
+import org.checkerframework.dataflow.qual.Impure;
 import com.martiansoftware.jsap.ParseException;
 import com.martiansoftware.jsap.PropertyStringParser;
 
@@ -48,6 +49,7 @@ public class DateStringParser extends PropertyStringParser {
 	 * @return a {@link DateStringParser}.
 	 */
     
+	@Impure
 	public static DateStringParser getParser() {
 		return new DateStringParser();
 	}
@@ -56,6 +58,7 @@ public class DateStringParser extends PropertyStringParser {
      * Creates a new DateStringParser.
      * @deprecated Use {@link #getParser()}.
      */
+    @Impure
     public DateStringParser() {
         super();
     }
@@ -66,6 +69,7 @@ public class DateStringParser extends PropertyStringParser {
      * the contents of the
      * "format" property.
      */
+    @Impure
     public void setUp() throws ParseException {
         String formatString = this.getProperty("format");
         if (formatString == null) {
@@ -83,6 +87,7 @@ public class DateStringParser extends PropertyStringParser {
     /**
      * Destroys the SimpleDateFormat used for parsing.
      */
+    @Impure
     public void tearDown() {
         format = null;
     }
@@ -102,6 +107,7 @@ public class DateStringParser extends PropertyStringParser {
      * @throws ParseException if the specified argument cannot be parsed by the
      * current format..
      */
+    @Impure
     public Object parse(String arg) throws ParseException {
         Date result = null;
         try {

@@ -6,6 +6,8 @@
 
 package com.martiansoftware.jsap.stringparsers;
 
+import org.checkerframework.dataflow.qual.Impure;
+import org.checkerframework.dataflow.qual.Pure;
 import com.martiansoftware.jsap.StringParser;
 import com.martiansoftware.jsap.ParseException;
 import java.math.BigDecimal;
@@ -31,6 +33,7 @@ public class BigDecimalStringParser extends StringParser {
 	 * @return a {@link BigDecimalStringParser}.
 	 */
 	
+    @Pure
     public static BigDecimalStringParser getParser() {
 		return INSTANCE; 
 	}
@@ -39,6 +42,7 @@ public class BigDecimalStringParser extends StringParser {
      * Creates a new BigDecimalStringParser.
      * @deprecated Use {@link #getParser()} or, even better, {@link com.martiansoftware.jsap.JSAP#BIGDECIMAL_PARSER}.
      */
+    @Impure
     public BigDecimalStringParser() {
         super();
     }
@@ -59,6 +63,7 @@ public class BigDecimalStringParser extends StringParser {
      * @see BigDecimal
      * @see com.martiansoftware.jsap.StringParser#parse(String)
      */
+    @Impure
     public Object parse(String arg) throws ParseException {
         BigDecimal result = null;
         try {

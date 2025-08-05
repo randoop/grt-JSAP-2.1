@@ -6,6 +6,8 @@
 
 package com.martiansoftware.util;
 
+import org.checkerframework.dataflow.qual.Impure;
+import org.checkerframework.dataflow.qual.Pure;
 import java.util.List;
 
 /**
@@ -13,10 +15,12 @@ import java.util.List;
  */
 public final class StringUtils {
 
+    @Pure
     public static String noNull(String s) {
         return (s == null ? "" : s);
     }
 
+    @Impure
     public static String padRight(String s, int padCount) {
         if (padCount < 0) {
             throw (new IllegalArgumentException("padCount must be >= 0"));
@@ -28,6 +32,7 @@ public final class StringUtils {
         return (buf.toString());
     }
 
+    @Impure
     public static String padRightToWidth(String s, int desiredWidth) {
         String result = noNull(s);
         if (result.length() < desiredWidth) {
@@ -36,6 +41,7 @@ public final class StringUtils {
         return (result);
     }
 
+    @Impure
     public static List wrapToList(String s, int width) {
         List result = new java.util.LinkedList();
         if ((s != null) && (s.length() > 0)) {
@@ -77,6 +83,7 @@ public final class StringUtils {
         return (result);
     }
 
+    @Impure
     public static void main(String[] args) {
         String s =
             "This is\n a test that I would like to word wrap at 15 characters.";

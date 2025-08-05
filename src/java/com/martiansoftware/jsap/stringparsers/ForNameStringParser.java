@@ -6,6 +6,7 @@
 
 package com.martiansoftware.jsap.stringparsers;
 
+import org.checkerframework.dataflow.qual.Impure;
 import java.lang.reflect.Method;
 
 import com.martiansoftware.jsap.ParseException;
@@ -33,6 +34,7 @@ public class ForNameStringParser extends StringParser {
 	/** The <code>forName(String)</code> static method of {@link #klass}. */
 	private final Method forName;
 
+	@Impure
 	private ForNameStringParser( final Class klass ) throws SecurityException, NoSuchMethodException {
 		this.klass = klass;
 		forName = klass.getMethod( "forName", PARAMETERS );
@@ -47,10 +49,12 @@ public class ForNameStringParser extends StringParser {
 	 * @param klass a class with a static method of signature <code>forName(String)</code>.
 	 */
 	
+	@Impure
 	public static ForNameStringParser getParser( final Class klass ) throws SecurityException, NoSuchMethodException {
 		return new ForNameStringParser( klass );
 	}
 	
+	@Impure
 	public Object parse( String arg ) throws ParseException {
 		try {
 			return forName.invoke( klass, new Object[] { arg } );

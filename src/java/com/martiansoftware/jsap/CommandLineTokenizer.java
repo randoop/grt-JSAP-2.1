@@ -6,6 +6,8 @@
 
 package com.martiansoftware.jsap;
 
+import org.checkerframework.dataflow.qual.Impure;
+import org.checkerframework.dataflow.qual.SideEffectFree;
 import java.util.List;
 /**
  * <p>A utility class to parse a command line contained in a single String into
@@ -34,6 +36,7 @@ public class CommandLineTokenizer {
     /**
      * Hide the constructor.
      */
+    @SideEffectFree
     private CommandLineTokenizer() {
     }
 
@@ -46,6 +49,7 @@ public class CommandLineTokenizer {
      * argument array.
      * @param buf the StringBuffer storing the current argument.
      */
+    @Impure
     private static void appendToBuffer(
         List resultBuffer,
         StringBuffer buf) {
@@ -65,6 +69,7 @@ public class CommandLineTokenizer {
      * @param commandLine the command line to parse
      * @return an argument array representing the specified command line.
      */
+    @Impure
     public static String[] tokenize(String commandLine) {
         List resultBuffer = new java.util.ArrayList();
 

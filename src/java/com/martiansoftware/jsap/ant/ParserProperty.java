@@ -5,6 +5,8 @@
  */
 
 package com.martiansoftware.jsap.ant;
+import org.checkerframework.dataflow.qual.Pure;
+import org.checkerframework.dataflow.qual.Impure;
 
 /**
  * Stores/provides a single name/value pair for a PropertyStringParser
@@ -31,6 +33,7 @@ public class ParserProperty {
      * Sets the name of this property.
      * @param name the name of this property.
      */
+    @Impure
     public void setName(String name) {
         this.name = name;
     }
@@ -39,6 +42,7 @@ public class ParserProperty {
      * Returns the name of this property.
      * @return the name of this property.
      */
+    @Pure
     public String getName() {
         return (name);
     }
@@ -47,6 +51,7 @@ public class ParserProperty {
      * Sets the value of this property.
      * @param value the value of this property.
      */
+    @Impure
     public void setValue(String value) {
         this.value = value;
     }
@@ -55,6 +60,7 @@ public class ParserProperty {
      * Returns the value of this property.
      * @return the value of this property.
      */
+    @Pure
     public String getValue() {
         return (value);
     }

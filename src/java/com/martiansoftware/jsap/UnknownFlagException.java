@@ -4,6 +4,9 @@
  * LICENSE.TXT file.
  */
 package com.martiansoftware.jsap;
+import org.checkerframework.dataflow.qual.SideEffectFree;
+import org.checkerframework.dataflow.qual.Pure;
+import org.checkerframework.dataflow.qual.Impure;
 
 /**
  * An exception indicating that a unknown flag has been specified.
@@ -22,6 +25,8 @@ public class UnknownFlagException extends JSAPException {
      * Creates a new UnknownFlagException referencing the specified parameter.
      * @param flag the unknown flag that was encountered.
      */
+    @SideEffectFree
+    @Impure
     public UnknownFlagException(String flag) {
         super("Unknown flag '" + flag + "'.");
         this.flag = flag;
@@ -31,6 +36,8 @@ public class UnknownFlagException extends JSAPException {
      * Creates a new UnknownFlagException referencing the specified parameter.
      * @param flag the unknown flag that was encountered.
      */
+    @SideEffectFree
+    @Impure
     public UnknownFlagException(Character flag) {
         super("Unknown flag '" + flag + "'.");
         this.flag = flag.toString();
@@ -40,6 +47,7 @@ public class UnknownFlagException extends JSAPException {
      * Returns the unknown flag that was encountered.
      * @return the unknown flag that was encountered.
      */
+    @Pure
     public String getFlag() {
         return (this.flag);
     }

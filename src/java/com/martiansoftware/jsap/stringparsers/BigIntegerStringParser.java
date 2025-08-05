@@ -6,6 +6,8 @@
 
 package com.martiansoftware.jsap.stringparsers;
 
+import org.checkerframework.dataflow.qual.Impure;
+import org.checkerframework.dataflow.qual.Pure;
 import com.martiansoftware.jsap.StringParser;
 import com.martiansoftware.jsap.ParseException;
 import java.math.BigInteger;
@@ -30,6 +32,7 @@ public class BigIntegerStringParser extends StringParser {
 	 *  
 	 * @return a {@link BigIntegerStringParser}.
 	 */
+    @Pure
     public static BigIntegerStringParser getParser() {
 		return INSTANCE;
 	}
@@ -38,6 +41,7 @@ public class BigIntegerStringParser extends StringParser {
      * Creates a new BigIntegerStringParser.
      * @deprecated Use {@link #getParser()} or, even better, {@link com.martiansoftware.jsap.JSAP#BIGINTEGER_PARSER}.
      */
+    @Impure
     public BigIntegerStringParser() {
         super();
     }
@@ -58,6 +62,7 @@ public class BigIntegerStringParser extends StringParser {
     * @see BigInteger
     * @see com.martiansoftware.jsap.StringParser#parse(String)
     */
+    @Impure
     public Object parse(String arg) throws ParseException {
         BigInteger result = null;
         try {

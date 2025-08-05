@@ -6,6 +6,8 @@
 
 package com.martiansoftware.jsap.stringparsers;
 
+import org.checkerframework.dataflow.qual.Impure;
+import org.checkerframework.dataflow.qual.Pure;
 import com.martiansoftware.jsap.StringParser;
 import com.martiansoftware.jsap.ParseException;
 
@@ -31,6 +33,7 @@ public class DoubleStringParser extends StringParser {
 	 * @return a {@link DoubleStringParser}.
 	 */
 
+	@Pure
 	public static DoubleStringParser getParser() {
 		return INSTANCE;
 	}
@@ -39,6 +42,7 @@ public class DoubleStringParser extends StringParser {
      * Creates a new DoubleStringParser.
      * @deprecated Use {@link #getParser()} or, even better, {@link com.martiansoftware.jsap.JSAP#DOUBLE_PARSER}.
      */
+    @Impure
     public DoubleStringParser() {
         super();
     }
@@ -58,6 +62,7 @@ public class DoubleStringParser extends StringParser {
      * @see java.lang.Double
      * @see com.martiansoftware.jsap.StringParser#parse(String)
      */
+    @Impure
     public Object parse(String arg) throws ParseException {
         Double result = null;
         try {

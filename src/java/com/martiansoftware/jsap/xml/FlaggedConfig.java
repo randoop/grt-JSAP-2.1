@@ -5,6 +5,8 @@
  */
 package com.martiansoftware.jsap.xml;
 
+import org.checkerframework.dataflow.qual.Impure;
+import org.checkerframework.dataflow.qual.Pure;
 import com.martiansoftware.jsap.JSAP;
 
 /**
@@ -19,22 +21,27 @@ abstract class FlaggedConfig extends ParameterConfig {
 	private char shortFlag = JSAP.NO_SHORTFLAG;
 	private String longFlag = JSAP.NO_LONGFLAG;
 	
+	@Pure
 	public String getLongFlag() {
 		return longFlag;
 	}
 	
+	@Impure
 	public void setLongFlag(String longFlag) {
 		this.longFlag = longFlag;
 	}
 
+	@Pure
 	public char getShortFlag() {
 		return shortFlag;
 	}
 
+	@Impure
 	public void setShortFlag(char shortFlag) {
 		this.shortFlag = shortFlag;
 	}
 
+	@Impure
 	protected void configure(com.martiansoftware.jsap.FlaggedOption option) {
 		super.configure(option);
 	}

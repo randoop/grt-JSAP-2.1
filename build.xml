@@ -123,10 +123,15 @@ Targets:
     
     <!-- compile the JSAP API -->
     <target name="compile-api" depends="init" >
-        <javac target="1.4" source="1.4" destdir="${build}" srcdir="${javasrc}">
+		<!-- source 1.5 required for annotations -->
+        <javac target="1.5" source="1.5" destdir="${build}" srcdir="${javasrc}">
 <!--        	<exclude name="${testFiles}" />
         	<exclude name="${exampleFiles}" /> -->
-        	<classpath refid="lib.class.path" />
+			<classpath>
+				<path refid="lib.class.path"/>
+				<pathelement
+						location="../../../scripts/build/checker-framework/checker/dist/checker-qual.jar"/>
+			</classpath>
         </javac>
         <copy todir="${build}">
     		<fileset dir="${javasrc}">
@@ -137,9 +142,14 @@ Targets:
 
 	<!-- compile the JSAP API and JUnit tests -->
     <target name="compile-tests" depends="init" >
-        <javac target="1.4" source="1.4" destdir="${build}" srcdir="${javasrc}">
+		<!-- source 1.5 required for annotations -->
+        <javac target="1.5" source="1.5" destdir="${build}" srcdir="${javasrc}">
 <!--        	<exclude name="${exampleFiles}" /> -->
-        	<classpath refid="lib.class.path" />
+			<classpath>
+				<path refid="lib.class.path"/>
+				<pathelement
+						location="../../../scripts/build/checker-framework/checker/dist/checker-qual.jar"/>
+			</classpath>
         </javac>
         <copy todir="${build}">
     		<fileset dir="${javasrc}">
@@ -150,8 +160,13 @@ Targets:
 
 	<!-- compile the JSAP API, JUnit tests, and examples -->
     <target name="compile-all" depends="init" >
-        <javac target="1.4" source="1.4" destdir="${build}" srcdir="${javasrc}">
-        	<classpath refid="lib.class.path" />
+		<!-- source 1.5 required for annotations -->
+        <javac target="1.5" source="1.5" destdir="${build}" srcdir="${javasrc}">
+			<classpath>
+				<path refid="lib.class.path"/>
+				<pathelement
+						location="../../../scripts/build/checker-framework/checker/dist/checker-qual.jar"/>
+			</classpath>
         </javac>
     </target>
 

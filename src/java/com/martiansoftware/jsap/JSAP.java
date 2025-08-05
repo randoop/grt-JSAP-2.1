@@ -6,6 +6,9 @@
 
 package com.martiansoftware.jsap;
 
+import org.checkerframework.dataflow.qual.Impure;
+import org.checkerframework.dataflow.qual.SideEffectFree;
+import org.checkerframework.dataflow.qual.Pure;
 import java.io.IOException;
 import java.net.URL;
 import java.util.Map;
@@ -351,6 +354,7 @@ public class JSAP {
      * Creates a new JSAP with an empty configuration.  It must be configured
      * with registerParameter() before its parse() methods may be called.
      */
+    @Impure
     public JSAP() {
     	init();
     }
@@ -361,6 +365,7 @@ public class JSAP {
      * @throws IOException if an I/O error occurs
      * @throws JSAPException if the configuration is not valid
      */
+    @Impure
     public JSAP(URL jsapXML) throws IOException, JSAPException {
     	init();
     	JSAPConfig.configure(this, jsapXML);
@@ -373,10 +378,12 @@ public class JSAP {
      * @throws IOException if an I/O error occurs
      * @throws JSAPException if the configuration is not valid
      */
+    @Impure
     public JSAP(String resourceName) throws IOException, JSAPException {
     	this(JSAP.class.getClassLoader().getResource(resourceName));
     }
     
+    @Impure
     private void init() {
         paramsByID = new java.util.HashMap();
         paramsByShortFlag = new java.util.HashMap();
@@ -391,6 +398,7 @@ public class JSAP {
      * generated String.  To remove the override, call setUsage(null).
      * @param usage the manually-set usage string.
      */
+    @Impure
     public void setUsage(String usage) {
         this.usage = usage;
     }
@@ -400,6 +408,7 @@ public class JSAP {
      * generated String.  To remove the override, call setHelp(null).
      * @param help the manualy-set help string.
      */
+    @Impure
     public void setHelp(String help) {
         this.help = help;
     }
@@ -409,6 +418,7 @@ public class JSAP {
      * @see #getHelp(int,String)
      * @return the same as gethelp(80, "\n")
      */
+    @Impure
     public String getHelp() {
         return (getHelp(DEFAULT_SCREENWIDTH, DEFAULT_PARAM_HELP_SEPARATOR));
     }
@@ -419,6 +429,7 @@ public class JSAP {
      * @see #getHelp(int,String)
      * @return the same as gethelp(screenWidth, "\n")
      */
+    @Impure
     public String getHelp(int screenWidth) {
     	return (getHelp(screenWidth, DEFAULT_PARAM_HELP_SEPARATOR));
     }
@@ -433,6 +444,7 @@ public class JSAP {
      * line-wrapped.
      * @return complete help text for this JSAP.
      */
+    @Impure
     public String getHelp(int screenWidth, String paramSeparator) {
         String result = help;
         if (result == null) {
@@ -485,6 +497,7 @@ public class JSAP {
      * @return an automatically generated usage description based upon this
      * JSAP's current configuration.
      */
+    @Impure
     public String getUsage() {
         String result = usage;
         if (result == null) {
@@ -510,6 +523,7 @@ public class JSAP {
      * @return an automatically generated usage description based upon this
      * JSAP's current configuration.
      */
+    @Impure
     public String toString() {
         return (getUsage());
     }
@@ -520,6 +534,7 @@ public class JSAP {
      * useful for developers creating their own DefaultSource classes.
      * @return an IDMap based upon this JSAP's current configuration.
      */
+    @Impure
     public IDMap getIDMap() {
         List ids = new java.util.ArrayList(paramsByDeclarationOrder.size());
         for (Iterator i = paramsByDeclarationOrder.iterator(); i.hasNext();) {
@@ -558,6 +573,7 @@ public class JSAP {
      * @return the requested Switch, FlaggedOption, or UnflaggedOption, or null
      * if no Parameter with the specified ID is defined in this JSAP.
      */
+    @Pure
     public Parameter getByID(String id) {
         return ((Parameter) paramsByID.get(id));
     }
@@ -572,6 +588,7 @@ public class JSAP {
      * @return the requested Switch or FlaggedOption, or null if no Flagged
      * object with the specified long flag is defined in this JSAP.
      */
+    @Pure
     public Flagged getByLongFlag(String longFlag) {
         return ((Flagged) paramsByLongFlag.get(longFlag));
     }
@@ -586,6 +603,7 @@ public class JSAP {
      * @return the requested Switch or FlaggedOption, or null if no Flagged
      * object with the specified short flag is defined in this JSAP.
      */
+    @Pure
     public Flagged getByShortFlag(Character shortFlag) {
         return ((Flagged) paramsByShortFlag.get(shortFlag));
     }
@@ -600,6 +618,8 @@ public class JSAP {
      * @return the requested Switch or FlaggedOption, or null if no Flagged
      * object with the specified short flag is defined in this JSAP.
      */
+    @Pure
+    @Impure
     public Flagged getByShortFlag(char shortFlag) {
         return (getByShortFlag(new Character(shortFlag)));
     }
@@ -612,6 +632,7 @@ public class JSAP {
      * this JSAP.
      * @see java.util.Iterator
      */
+    @SideEffectFree
     public Iterator getUnflaggedOptionsIterator() {
         return (unflaggedOptions.iterator());
     }
@@ -624,6 +645,7 @@ public class JSAP {
      * @param ds the DefaultSource to append to the DefaultSource chain.
      * @see com.martiansoftware.jsap.DefaultSource
      */
+    @Impure
     public void registerDefaultSource(DefaultSource ds) {
         defaultSources.add(ds);
     }
@@ -635,6 +657,7 @@ public class JSAP {
      *
      * @param ds the DefaultSource to remove from the DefaultSource chain.
      */
+    @Impure
     public void unregisterDefaultSource(DefaultSource ds) {
         defaultSources.remove(ds);
     }
@@ -646,6 +669,7 @@ public class JSAP {
      * @return a Defaults object representing the default values defined within
      * this JSAP's AbstractParameters themselves.
      */
+    @Impure
     private Defaults getSystemDefaults() {
         Defaults defaults = new Defaults();
         for (Iterator i = paramsByDeclarationOrder.iterator(); i.hasNext();) {
@@ -664,6 +688,7 @@ public class JSAP {
      * be merged.
      * @param src the source Defaults object.
      */
+    @Impure
     private void combineDefaults(Defaults dest, Defaults src) {
         if (src != null) {
             for (Iterator i = src.idIterator(); i.hasNext();) {
@@ -683,6 +708,7 @@ public class JSAP {
      * @return a Defaults object representing the Defaults of the entire JSAP.
      * @see com.martiansoftware.jsap.DefaultSource#getDefaults(IDMap, ExceptionMap)
      */
+    @Impure
     protected Defaults getDefaults(ExceptionMap exceptionMap) {
         Defaults defaults = new Defaults();
         IDMap idMap = getIDMap();
@@ -717,6 +743,7 @@ public class JSAP {
      *  <li>You are attempting to register a second greedy UnflaggedOption</li>
      * </ul>
      */
+    @Impure
     public void registerParameter(Parameter param)
         throws JSAPException {
         String paramID = param.getID();
@@ -795,6 +822,7 @@ public class JSAP {
      *
      * @param param the Parameter to unregister from this JSAP.
      */
+    @Impure
     public void unregisterParameter(Parameter param) {
         if (paramsByID.containsKey(param.getID())) {
 
@@ -824,6 +852,7 @@ public class JSAP {
      * typically provided in the application's main class' main() method.
      * @return a JSAPResult containing the resulting Objects.
      */
+    @Impure
     public JSAPResult parse(String[] args) {
         Parser p = new Parser(this, args);
         return (p.parse());
@@ -840,6 +869,7 @@ public class JSAP {
      * is typically provided in the application's main class' main() method.
      * @return a JSAPResult containing the resulting Objects.
      */
+    @Impure
     public JSAPResult parse(String cmdLine) {
         String[] args = CommandLineTokenizer.tokenize(cmdLine);
         return (parse(args));
@@ -849,6 +879,7 @@ public class JSAP {
      * Unregisters all registered AbstractParameters, allowing them to perform
      * their cleanup.
      */
+    @Impure
     public void finalize() {
         Parameter[] params =
             (Parameter[]) paramsByDeclarationOrder.toArray(

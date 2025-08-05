@@ -6,6 +6,9 @@
 
 package com.martiansoftware.jsap.ant;
 
+import org.checkerframework.dataflow.qual.Impure;
+import org.checkerframework.dataflow.qual.SideEffectFree;
+import org.checkerframework.dataflow.qual.Pure;
 import java.io.IOException;
 import java.io.PrintStream;
 import java.util.Vector;
@@ -37,6 +40,7 @@ public abstract class ParameterConfiguration {
     /**
      * Creates a new ParameterConfiguration.
      */
+    @Impure
     public ParameterConfiguration() {
         defaults = new Vector();
     }
@@ -49,12 +53,14 @@ public abstract class ParameterConfiguration {
      * configured according
      * to the settings contained within this object.
      */
+    @Impure
     public abstract Parameter getParameter();
 
     /**
      * Sets the unique ID for this parameter.
      * @param id ths unique ID for this parameter.
      */
+    @Impure
     public void setId(String id) {
         this.id = id;
     }
@@ -63,6 +69,7 @@ public abstract class ParameterConfiguration {
      * Returns the unique ID for this parameter.
      * @return the unique ID for this parameter.
      */
+    @Pure
     public String getId() {
         return (id);
     }
@@ -73,6 +80,7 @@ public abstract class ParameterConfiguration {
      * @param defaultValue the default value to add to the current list of
      * default values for this parameter.
      */
+    @Impure
     public void setDefault(String defaultValue) {
         defaults.add(defaultValue);
     }
@@ -84,6 +92,7 @@ public abstract class ParameterConfiguration {
      * list of default
      * values for this parameter.
      */
+    @Impure
     public void addConfiguredDefault(DefaultValue defaultValue) {
         defaults.add(defaultValue.getValue());
     }
@@ -94,6 +103,7 @@ public abstract class ParameterConfiguration {
      * @return an array of this parameter's default values, or a zero-length
      * array if none exist.
      */
+    @SideEffectFree
     public String[] getDefaults() {
         return (
             (defaults.size() == 0)
@@ -107,6 +117,7 @@ public abstract class ParameterConfiguration {
      * @param objName the name of the object in the java source code
      * @param out the PrintStream to which the source code should be written
      */
+    @Impure
     protected void createParentStatements(String objName, PrintStream out) {
 
         String[] defaults = getDefaults();
@@ -131,6 +142,8 @@ public abstract class ParameterConfiguration {
      * associated with its
      * StringParser.
      */
+    @SideEffectFree
+    @Impure
     public boolean hasProperties() {
         return (false);
     }
@@ -143,6 +156,7 @@ public abstract class ParameterConfiguration {
      * written.
      * @throws IOException if any are thrown by PrintStream.
      */
+    @Impure
     public abstract void createMethod(String methodName, PrintStream out)
         throws IOException;
 

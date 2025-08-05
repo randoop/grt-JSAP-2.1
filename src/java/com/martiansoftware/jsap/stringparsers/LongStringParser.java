@@ -6,6 +6,9 @@
 
 package com.martiansoftware.jsap.stringparsers;
 
+import org.checkerframework.dataflow.qual.SideEffectFree;
+import org.checkerframework.dataflow.qual.Impure;
+import org.checkerframework.dataflow.qual.Pure;
 import com.martiansoftware.jsap.StringParser;
 import com.martiansoftware.jsap.ParseException;
 
@@ -28,6 +31,7 @@ public class LongStringParser extends StringParser {
 	 *  
 	 * @return a {@link LongStringParser}.
 	 */
+    @Pure
     public static LongStringParser getParser() {
 		return INSTANCE;
 	}
@@ -36,6 +40,7 @@ public class LongStringParser extends StringParser {
      * Creates a new LongStringParser.
      * @deprecated Use {@link #getParser()} or, even better, {@link com.martiansoftware.jsap.JSAP#LONG_PARSER}.
      */
+    @Impure
     public LongStringParser() {
         super();
     }
@@ -54,6 +59,8 @@ public class LongStringParser extends StringParser {
      * @see java.lang.Long
      * @see com.martiansoftware.jsap.StringParser#parse(String)
      */
+    @SideEffectFree
+    @Impure
     public Object parse(String arg) throws ParseException {
         Long result = null;
         try {

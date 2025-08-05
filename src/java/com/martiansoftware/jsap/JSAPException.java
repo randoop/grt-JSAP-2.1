@@ -5,6 +5,7 @@
  */
 
 package com.martiansoftware.jsap;
+import org.checkerframework.dataflow.qual.SideEffectFree;
 
 /**
  * The base class for all of JSAP's exceptions.  A JSAPException can
@@ -22,6 +23,7 @@ public class JSAPException extends Exception {
     /**
      * Creates a new JSAPException.
      */
+    @SideEffectFree
     public JSAPException() {
         super();
     }
@@ -30,6 +32,7 @@ public class JSAPException extends Exception {
      * Creates a new JSAPException with the specified message.
      * @param msg the message for this JSAPException.
      */
+    @SideEffectFree
     public JSAPException(String msg) {
         super(msg);
     }
@@ -38,6 +41,7 @@ public class JSAPException extends Exception {
      * Creates a new JSAPException encapsulating the specified Throwable.
      * @param cause the Throwable to encapsulate.
      */
+    @SideEffectFree
     public JSAPException(Throwable cause) {
         super(cause);
     }
@@ -48,6 +52,7 @@ public class JSAPException extends Exception {
      * @param msg the message for this JSAPException.
      * @param cause the Throwable to encapsulate.
      */
+    @SideEffectFree
     public JSAPException(String msg, Throwable cause) {
         super(msg, cause);
     }

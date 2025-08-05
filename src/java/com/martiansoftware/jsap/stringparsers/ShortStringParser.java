@@ -6,6 +6,9 @@
 
 package com.martiansoftware.jsap.stringparsers;
 
+import org.checkerframework.dataflow.qual.SideEffectFree;
+import org.checkerframework.dataflow.qual.Impure;
+import org.checkerframework.dataflow.qual.Pure;
 import com.martiansoftware.jsap.StringParser;
 import com.martiansoftware.jsap.ParseException;
 
@@ -31,6 +34,7 @@ public class ShortStringParser extends StringParser {
 	 * @return a {@link ShortStringParser}.
 	 */
 
+    @Pure
     public static ShortStringParser getParser() {
 		return INSTANCE;
 	}
@@ -39,6 +43,7 @@ public class ShortStringParser extends StringParser {
      * Creates a new ShortStringParser.
      * @deprecated Use {@link #getParser()} or, even better, {@link com.martiansoftware.jsap.JSAP#SHORT_PARSER}.
      */
+    @Impure
     public ShortStringParser() {
         super();
     }
@@ -58,6 +63,8 @@ public class ShortStringParser extends StringParser {
      * @see java.lang.Short
      * @see com.martiansoftware.jsap.StringParser#parse(String)
      */
+    @SideEffectFree
+    @Impure
     public Object parse(String arg) throws ParseException {
         Short result = null;
         try {

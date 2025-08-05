@@ -6,6 +6,7 @@
 
 package com.martiansoftware.jsap;
 
+import org.checkerframework.dataflow.qual.Impure;
 import junit.framework.Test;
 import junit.framework.TestCase;
 import junit.framework.TestSuite;
@@ -20,6 +21,7 @@ public class TestUsageString extends TestCase {
      * Creates a new TestCase with the specified name.
      * @param arg0 the name for this TestCase.
      */
+    @Impure
     public TestUsageString(String arg0) {
         super(arg0);
     }
@@ -28,6 +30,7 @@ public class TestUsageString extends TestCase {
      * Returns a suite of tests defined by this class.
      * @return a suite of tests defined by this class.
      */
+    @Impure
     public static Test suite() {
         return (new TestSuite(TestUsageString.class));
     }
@@ -35,6 +38,7 @@ public class TestUsageString extends TestCase {
     /**
      * Tests usage info for a single option, both required and not required.
      */
+    @Impure
     public void testUsage1() {
         JSAP config = new JSAP();
 
@@ -62,6 +66,7 @@ public class TestUsageString extends TestCase {
     /**
      * Tests usage info for a Switch.
      */
+    @Impure
     public void testUsage2() {
         JSAP config = new JSAP();
         Switch sw = new Switch("testSwitch");

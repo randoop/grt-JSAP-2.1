@@ -6,6 +6,9 @@
 
 package com.martiansoftware.jsap;
 
+import org.checkerframework.dataflow.qual.Impure;
+import org.checkerframework.dataflow.qual.Pure;
+import org.checkerframework.dataflow.qual.SideEffectFree;
 import java.util.List;
 
 
@@ -79,6 +82,7 @@ public abstract class Parameter {
      * @param id   The ID for this argument.  All arguments MUST have
      * a unique ID.
      */
+    @SideEffectFree
     public Parameter(String id) {
         this.id = id;
     }
@@ -88,6 +92,7 @@ public abstract class Parameter {
      *
      * @return this parameter's unique ID.
      */
+    @Pure
     public String getID() {
         return (id);
     }
@@ -104,6 +109,7 @@ public abstract class Parameter {
      * @see
      *    com.martiansoftware.jsap.JSAP#registerParameter(Parameter)
      */
+    @Impure
     protected final void setLocked(boolean locked) {
         this.locked = locked;
     }
@@ -114,6 +120,7 @@ public abstract class Parameter {
      * @return a boolean indicating whether this parameter is currently
      * locked.
      */
+    @Pure
     protected final boolean locked() {
         return (locked);
     }
@@ -124,6 +131,8 @@ public abstract class Parameter {
      * If the parameter is currently locked, an IllegalStateException
      * is thrown.
      */
+    @SideEffectFree
+    @Impure
     protected final void enforceParameterLock() {
         if (locked) {
             throw (
@@ -142,6 +151,7 @@ public abstract class Parameter {
      *
      * @param defaultValue the default value for this parameter.
      */
+    @Impure
     protected final void _setDefault(String defaultValue) {
         if (defaultValue == JSAP.NO_DEFAULT) {
             this.defaultValue = null;
@@ -157,6 +167,7 @@ public abstract class Parameter {
      * value.
      * @param defaultValues the default values for this parameter.
      */
+    @Impure
     protected final void _setDefault(String[] defaultValues) {
         this.defaultValue = defaultValues;
     }
@@ -166,6 +177,7 @@ public abstract class Parameter {
      * parameter.
      * @param defaultValue the default value to add to this parameter.
      */
+    @Impure
     public final void addDefault(String defaultValue) {
         if (defaultValue != JSAP.NO_DEFAULT) {
             if (this.defaultValue == null) {
@@ -186,6 +198,7 @@ public abstract class Parameter {
      * usage information.  If null, the id will be used.
      * @param usageName the usage name for this AbstractParameter
      */
+    @Impure
     protected final void _setUsageName(String usageName) {
     	this.usageName = usageName;
     }
@@ -197,6 +210,7 @@ public abstract class Parameter {
      * @return the name of this AbstractParameter for the purposes of
      * usage information.
      */
+    @Pure
     public final String getUsageName() {
     	return (usageName == null ? id : usageName);
     }
@@ -207,6 +221,7 @@ public abstract class Parameter {
      * @return an array of default values for this parameter, or
      * null if no default values have been defined.
      */
+    @Pure
     public final String[] getDefault() {
         return (this.defaultValue);
     }
@@ -222,6 +237,7 @@ public abstract class Parameter {
      * @return  a List of values resulting from the parse.
      * @throws  ParseException if the specified argument cannot be parsed.
      */
+    @Impure
     protected abstract List parse(String arg) throws ParseException;
 
     /**
@@ -234,6 +250,7 @@ public abstract class Parameter {
      * parameter.
      * @return usage information for this parameter.
      */
+    @Impure
     public abstract String getSyntax();
 
 	/**
@@ -241,6 +258,7 @@ public abstract class Parameter {
 	 * @return deprecated - use getSyntax()
 	 * @deprecated use getSyntax() instead
 	 */
+	@Impure
 	public final String getUsage() {
 		return (getSyntax());
 	}
@@ -249,6 +267,7 @@ public abstract class Parameter {
      * Returns a description of the option's usage.
      * @return a textual description of this option's usage
      */
+    @Pure
     public final String getHelp() {
         return (help == null ? "" : help);
     }
@@ -257,6 +276,7 @@ public abstract class Parameter {
      * Sets the help text for this parameter.
      * @param help the help text for this parameter.
      */
+    @Impure
     public final Parameter setHelp(String help) {
         this.help = help;
         return this;

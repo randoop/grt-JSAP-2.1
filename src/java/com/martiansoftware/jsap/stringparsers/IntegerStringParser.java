@@ -6,6 +6,8 @@
 
 package com.martiansoftware.jsap.stringparsers;
 
+import org.checkerframework.dataflow.qual.SideEffectFree;
+import org.checkerframework.dataflow.qual.Impure;
 import com.martiansoftware.jsap.StringParser;
 import com.martiansoftware.jsap.ParseException;
 
@@ -28,6 +30,7 @@ public class IntegerStringParser extends StringParser {
 	 *  
 	 * @return a {@link IntegerStringParser}.
 	 */
+    @Impure
     public static IntegerStringParser getParser() {
 		return new IntegerStringParser();
 	}
@@ -36,6 +39,7 @@ public class IntegerStringParser extends StringParser {
      * Creates a new IntegerStringParser.
      * @deprecated Use {@link #getParser()} or, even better, {@link com.martiansoftware.jsap.JSAP#INTEGER_PARSER}.
      */
+    @Impure
     public IntegerStringParser() {
         super();
     }
@@ -55,6 +59,8 @@ public class IntegerStringParser extends StringParser {
      * @see java.lang.Integer
      * @see com.martiansoftware.jsap.StringParser#parse(String)
      */
+    @SideEffectFree
+    @Impure
     public Object parse(String arg) throws ParseException {
         Integer result = null;
         try {

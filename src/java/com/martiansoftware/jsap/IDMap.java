@@ -6,6 +6,9 @@
 
 package com.martiansoftware.jsap;
 
+import org.checkerframework.dataflow.qual.Pure;
+import org.checkerframework.dataflow.qual.Impure;
+import org.checkerframework.dataflow.qual.SideEffectFree;
 import java.util.Iterator;
 import java.util.List;
 import java.util.Map;
@@ -49,6 +52,7 @@ public class IDMap {
      * and values equal to the unique IDs of the parameters associated with
      * those short flags.
      */
+    @Impure
     public IDMap(List ids, Map byShortFlag, Map byLongFlag) {
         this.ids = new java.util.ArrayList(ids);
         this.byShortFlag = new java.util.HashMap(byShortFlag);
@@ -60,6 +64,7 @@ public class IDMap {
      * @return an Iterator over all parameter IDs stored in this IDMap.
      * @see java.util.Iterator
      */
+    @SideEffectFree
     public Iterator idIterator() {
         return (ids.iterator());
     }
@@ -69,6 +74,7 @@ public class IDMap {
      * @param id the id to search for in this IDMap
      * @return true if the specified ID is stored in this IDMap, false if not.
      */
+    @Pure
     public boolean idExists(String id) {
         return (ids.contains(id));
     }
@@ -80,6 +86,7 @@ public class IDMap {
      * @return the unique ID of the parameter with the specified short flag, or
      * null if the specified short flag is not defined in this IDMap.
      */
+    @Pure
     public String getIDByShortFlag(Character c) {
         return ((String) byShortFlag.get(c));
     }
@@ -91,6 +98,8 @@ public class IDMap {
      * @return the unique ID of the parameter with the specified short flag, or
      * null if the specified short flag is not defined in this IDMap.
      */
+    @Pure
+    @Impure
     public String getIDByShortFlag(char c) {
         return (getIDByShortFlag(new Character(c)));
     }
@@ -102,6 +111,7 @@ public class IDMap {
      * @return the unique ID of the parameter with the specified long flag, or
      * null if the specified long flag is not defined in this IDMap.
      */
+    @Pure
     public String getIDByLongFlag(String s) {
         return ((String) byLongFlag.get(s));
     }

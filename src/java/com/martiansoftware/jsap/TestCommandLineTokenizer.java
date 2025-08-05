@@ -6,6 +6,7 @@
 
 package com.martiansoftware.jsap;
 
+import org.checkerframework.dataflow.qual.Impure;
 import junit.framework.Test;
 import junit.framework.TestCase;
 import junit.framework.TestSuite;
@@ -24,6 +25,7 @@ public class TestCommandLineTokenizer extends TestCase {
      * Creates and returns a new Test based upon this class.
      * @return a new Test based upon this class.
      */
+    @Impure
     public static Test suite() {
         return (new TestSuite(TestCommandLineTokenizer.class));
     }
@@ -31,6 +33,7 @@ public class TestCommandLineTokenizer extends TestCase {
     /**
      * Tests for correct parsing of [this is a test].
      */
+    @Impure
     public void test1() {
         String cmdLine = "this is a test";
         String[] tokens = CommandLineTokenizer.tokenize(cmdLine);
@@ -46,6 +49,7 @@ public class TestCommandLineTokenizer extends TestCase {
     /**
      * Tests for corect parsing of [this is a "test"]
      */
+    @Impure
     public void test2() {
         String cmdLine = "";
         String[] tokens = CommandLineTokenizer.tokenize("this is a \"test\"");
@@ -61,6 +65,7 @@ public class TestCommandLineTokenizer extends TestCase {
     /**
      * Tests for correct parsing of ["this is a test"]
      */
+    @Impure
     public void test3() {
         String cmdLine = "\"this is a test\"";
         String[] tokens = CommandLineTokenizer.tokenize(cmdLine);
@@ -73,6 +78,7 @@ public class TestCommandLineTokenizer extends TestCase {
     /**
      * Tests for correct parsing of [this is a "test]
      */
+    @Impure
     public void test4() {
         String cmdLine = "this is a \"test";
         String[] tokens = CommandLineTokenizer.tokenize(cmdLine);
@@ -88,6 +94,7 @@ public class TestCommandLineTokenizer extends TestCase {
     /**
      * Tests for correct parsing of [thi\s is a \"test]
      */
+    @Impure
     public void test5() {
         String cmdLine = "thi\\s is a \\\"test";
         String[] tokens = CommandLineTokenizer.tokenize(cmdLine);
@@ -103,6 +110,7 @@ public class TestCommandLineTokenizer extends TestCase {
     /**
      * Tests for correct parsing of [thi\s is a \"test\\]
      */
+    @Impure
     public void test6() {
         String cmdLine = "thi\\s is a \\\"test\\";
         String[] tokens = CommandLineTokenizer.tokenize(cmdLine);
@@ -118,6 +126,7 @@ public class TestCommandLineTokenizer extends TestCase {
     /**
      * Tests for correct parsing of [thi\s is a \"test\\\"]
      */
+    @Impure
     public void test7() {
         String cmdLine = "thi\\s is a \\\"test\\\\\"";
         String[] tokens = CommandLineTokenizer.tokenize(cmdLine);
@@ -133,6 +142,7 @@ public class TestCommandLineTokenizer extends TestCase {
     /**
      * Tests for correct parsing of a null command line.
      */
+    @Impure
     public void test8() {
         String[] tokens = CommandLineTokenizer.tokenize(null);
         assertEquals(0, tokens.length);
@@ -141,6 +151,7 @@ public class TestCommandLineTokenizer extends TestCase {
     /**
      * Tests for correct parsing of a whitespace-only command line.
      */
+    @Impure
     public void test9() {
         String cmdLine = "   \t\t  \t ";
         String[] tokens = CommandLineTokenizer.tokenize(cmdLine);
@@ -150,6 +161,7 @@ public class TestCommandLineTokenizer extends TestCase {
     /**
      * Tests for correct parsing of ["this is a test]
      */
+    @Impure
     public void test10() {
         String cmdLine = "\"this is a test";
         String[] tokens = CommandLineTokenizer.tokenize(cmdLine);
@@ -165,6 +177,7 @@ public class TestCommandLineTokenizer extends TestCase {
      * @param args the argument array that CommandLineTokenizer.tokenize()
      * should produce.
      */
+    @Impure
     public static void main(String[] args) {
 
         System.out.println("public void testXXX(){");

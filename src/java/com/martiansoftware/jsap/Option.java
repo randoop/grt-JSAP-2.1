@@ -6,6 +6,9 @@
 
 package com.martiansoftware.jsap;
 
+import org.checkerframework.dataflow.qual.SideEffectFree;
+import org.checkerframework.dataflow.qual.Impure;
+import org.checkerframework.dataflow.qual.Pure;
 import java.util.List;
 
 /**
@@ -60,6 +63,8 @@ public abstract class Option extends Parameter {
      * Creates a new Option with the specified unique ID.
      * @param id the unique ID for this Option.
      */
+    @SideEffectFree
+    @Impure
     public Option(String id) {
         super(id);
     }
@@ -68,6 +73,7 @@ public abstract class Option extends Parameter {
      * Sets whether this Option is a list.  Default behavior is JSAP.NOT_LIST.
      * @param isList if true, this Option is a list.
      */
+    @Impure
     protected final void internalSetList(boolean isList) {
         enforceParameterLock();
         this.isList = isList;
@@ -77,6 +83,7 @@ public abstract class Option extends Parameter {
      * Returns a boolean indicating whether this Option is a list.
      * @return a boolean indicating whether this Option is a list.
      */
+    @Pure
     public final boolean isList() {
         return (isList);
     }
@@ -86,6 +93,7 @@ public abstract class Option extends Parameter {
      * separator is JSAP.DEFAULT_LISTSEPARATOR.
      * @param listSeparator the list separator for this Option.
      */
+    @Impure
     protected final void internalSetListSeparator(char listSeparator) {
         enforceParameterLock();
         this.listSeparator = listSeparator;
@@ -95,6 +103,7 @@ public abstract class Option extends Parameter {
      * Returns the current list separator character for this Option.
      * @return the current list separator character for this Option.
      */
+    @Pure
     public final char getListSeparator() {
         return (listSeparator);
     }
@@ -103,6 +112,7 @@ public abstract class Option extends Parameter {
      * Sets whether this Option is required.  Default is JSAP.NOT_REQUIRED.
      * @param required if true, this Option will be required.
      */
+    @Impure
     protected final void internalSetRequired(boolean required) {
         enforceParameterLock();
         this.required = required;
@@ -112,6 +122,7 @@ public abstract class Option extends Parameter {
      * Returns a boolean indicating whether this Option is required.
      * @return a boolean indicating whether this Option is required.
      */
+    @Pure
     public final boolean required() {
         return (required);
     }
@@ -123,6 +134,7 @@ public abstract class Option extends Parameter {
      * method should delegate.
      * @see com.martiansoftware.jsap.StringParser
      */
+    @Impure
     protected final void internalSetStringParser(StringParser stringParser) {
         enforceParameterLock();
         this.stringParser = stringParser;
@@ -136,6 +148,7 @@ public abstract class Option extends Parameter {
      * parse() method, or null if
          * no StringParser is currently defined.
      */
+    @Pure
     public final StringParser getStringParser() {
         return (stringParser);
     }
@@ -150,6 +163,7 @@ public abstract class Option extends Parameter {
      * @param argToParse the argument to parse.
      * @throws ParseException if the specified argument cannot be parsed.
      */
+    @Impure
     private void storeParseResult(List result, String argToParse)
         throws ParseException {
     	if (argToParse == null) return;
@@ -169,6 +183,7 @@ public abstract class Option extends Parameter {
      * in the case of a list) cannot
      * be parsed.
      */
+    @Impure
     protected final List parse(String arg) throws ParseException {
         List result = new java.util.ArrayList();
         if (getStringParser() == null) {
@@ -209,6 +224,7 @@ public abstract class Option extends Parameter {
      * @throws JSAPException if the underlying StringParser throws it.
      * @see com.martiansoftware.jsap.StringParser#setUp()
      */
+    @Impure
     protected void register() throws JSAPException {
         StringParser stringParser = getStringParser();
         try {
@@ -228,6 +244,7 @@ public abstract class Option extends Parameter {
      * StringParser.tearDown().
      * @see com.martiansoftware.jsap.StringParser#tearDown()
      */
+    @Impure
     protected void unregister() {
         StringParser stringParser = getStringParser();
         if (stringParser != null) {

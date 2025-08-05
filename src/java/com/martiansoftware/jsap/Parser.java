@@ -12,6 +12,7 @@
  */
 package com.martiansoftware.jsap;
 
+import org.checkerframework.dataflow.qual.Impure;
 import java.util.Iterator;
 
 /**
@@ -60,6 +61,7 @@ class Parser {
      * @param config the JSAP for which this Parser is working.
      * @param args the arguments to parse.
      */
+    @Impure
     public Parser(JSAP config, String[] args) {
         this.config = config;
         this.args = args;
@@ -76,6 +78,7 @@ class Parser {
      * If there are no more expected UnflaggedOptions, the current 
      * UnflaggedOption pointer is set to null.
      */
+    @Impure
     private void advanceUnflaggedOption() {
         if (unflaggedOptions.hasNext()) {
             curUnflaggedOption = (UnflaggedOption) unflaggedOptions.next();
@@ -94,6 +97,7 @@ class Parser {
      * @param param the parameter to parse the value
      * @param valueToParse the value to parse
      */
+    @Impure
     private void processParameter(Parameter param, 
         String valueToParse) {
 
@@ -129,6 +133,7 @@ class Parser {
      * @param index the index of the next argument to parse
      * @return the index of the next argument to parse
      */
+    @Impure
     private int parseArg(String[] args, int index) {
         if (args[index].startsWith("--") && !args[index].equals("--")) {
             return(parseLongForm(args, index));
@@ -146,6 +151,7 @@ class Parser {
      * values in the 
      * working JSAPResult
      */
+    @Impure
     private void processDefaults() {
         Defaults defaults = config.getDefaults(result);
         for (Iterator i = defaults.idIterator(); i.hasNext();) {
@@ -170,6 +176,7 @@ class Parser {
      * RequiredParameterMissingException in the JSAPResult for any missing 
      * parameters.
      */
+    @Impure
     private void enforceRequirements() {
         IDMap idMap = config.getIDMap();
         for (Iterator i = idMap.idIterator(); i.hasNext();) {
@@ -192,6 +199,7 @@ class Parser {
      * Runs the parser.
      * @return a JSAPResult representing the parsed data.
      */
+    @Impure
     public JSAPResult parse() {
         if (parsed) {
             result.addException(null, 
@@ -217,6 +225,7 @@ class Parser {
      * Loops through all parameters, informing the JSAPResult
      * of any QualifiedSwitches so it can assume they're not present.
      */
+    @Impure
     private void preregisterQualifiedSwitches() {
     	for (Iterator iter = config.getIDMap().idIterator(); iter.hasNext();) {
     		String thisID = (String) iter.next();
@@ -235,6 +244,7 @@ class Parser {
      * @param  index   the index of the current argument to parse
      * @return the index of the next argument to parse
      */
+    @Impure
     private int parseLongForm(String[] args, int index) {
         int equalsIndex = args[index].indexOf('=');
         int colonIndex = args[index].indexOf(':'); // KPB
@@ -326,6 +336,7 @@ class Parser {
      * @param  index   the index of the current argument to parse
      * @return the index of the next argument to parse
      */
+    @Impure
     private int parseShortForm(String[] args, int index) {
         Character paramFlag = null;
         int equalsIndex = args[index].indexOf('=');
@@ -454,6 +465,7 @@ class Parser {
      * @param  index   the index of the current argument to parse
      * @return the index of the next argument to parse
      */
+    @Impure
     private int parseUnflaggedOption(String[] args, int index) {
         if (curUnflaggedOption != null) {
             processParameter(curUnflaggedOption, args[index]);

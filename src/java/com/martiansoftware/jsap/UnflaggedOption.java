@@ -5,6 +5,9 @@
  */
 
 package com.martiansoftware.jsap;
+import org.checkerframework.dataflow.qual.SideEffectFree;
+import org.checkerframework.dataflow.qual.Impure;
+import org.checkerframework.dataflow.qual.Pure;
 
 /**
  * An option whose meaning is derived from its <i>position in the argument
@@ -34,6 +37,8 @@ public final class UnflaggedOption extends Option {
      * Creates a new UnflaggedOption with the specified unique ID.
      * @param id the unique ID for this UnflaggedOption.
      */
+    @SideEffectFree
+    @Impure
     public UnflaggedOption(String id) {
         super(id);
     }
@@ -49,6 +54,7 @@ public final class UnflaggedOption extends Option {
      * @param greedy if true, this UnflaggedOption is greedy.
      * @param help the help text for this option (may be set to {@link JSAP#NO_HELP} for none).
      * */
+    @Impure
     public UnflaggedOption(
         String id,
         StringParser stringParser,
@@ -74,6 +80,7 @@ public final class UnflaggedOption extends Option {
      * @param required if true, this UnflaggedOption is required.
      * @param greedy if true, this UnflaggedOption is greedy.
      * */
+    @Impure
     public UnflaggedOption(
         String id,
         StringParser stringParser,
@@ -96,6 +103,7 @@ public final class UnflaggedOption extends Option {
      * @param required if true, this UnflaggedOption is required.
      * @param help the help text for this option (may be set to {@link JSAP#NO_HELP} for none).
      */
+    @Impure
     public UnflaggedOption(
         String id,
         StringParser stringParser,
@@ -117,6 +125,7 @@ public final class UnflaggedOption extends Option {
      * @param greedy if true, this UnflaggedOption will be greedy.
      * @return the modified UnflaggedOption
      */
+    @Impure
     public UnflaggedOption setGreedy(boolean greedy) {
         enforceParameterLock();
         this.greedy = greedy;
@@ -128,6 +137,7 @@ public final class UnflaggedOption extends Option {
      * @param usageName the name to use, or null if the id should be used (default)
      * @return the modified UnflaggedOption
      */
+    @Impure
     public UnflaggedOption setUsageName(String usageName) {
     	_setUsageName(usageName);
     	return (this);
@@ -137,6 +147,7 @@ public final class UnflaggedOption extends Option {
      * Returns a boolean indicating whether this UnflaggedOption is greedy.
      * @return a boolean indicating whether this UnflaggedOption is greedy.
      */
+    @Pure
     public boolean isGreedy() {
         return (greedy);
     }
@@ -146,6 +157,7 @@ public final class UnflaggedOption extends Option {
      * @return syntax instructions for this FlaggedOption based upon its current
      * configuration.
      */
+    @Impure
     public String getSyntax() {
         StringBuffer result = new StringBuffer();
         if (!required()) {
@@ -170,6 +182,7 @@ public final class UnflaggedOption extends Option {
      * @param isList if true, this Option is a list.
      * @return the modified UnflaggedOption
      */
+    @Impure
     public UnflaggedOption setList(boolean isList) {
         super.internalSetList(isList);
         return (this);
@@ -181,6 +194,7 @@ public final class UnflaggedOption extends Option {
      * @param listSeparator the list separator for this Option.
      * @return the modified UnflaggedOption
      */
+    @Impure
     public UnflaggedOption setListSeparator(char listSeparator) {
         super.internalSetListSeparator(listSeparator);
         return (this);
@@ -192,6 +206,7 @@ public final class UnflaggedOption extends Option {
      * @param required if true, this Option will be required.
      * @return the modified UnflaggedOption
      */
+    @Impure
     public UnflaggedOption setRequired(boolean required) {
         super.internalSetRequired(required);
         return (this);
@@ -205,6 +220,7 @@ public final class UnflaggedOption extends Option {
      * @see com.martiansoftware.jsap.StringParser
      * @return the modified UnflaggedOption
      */
+    @Impure
     public UnflaggedOption setStringParser(StringParser stringParser) {
         super.internalSetStringParser(stringParser);
         return (this);
@@ -221,6 +237,7 @@ public final class UnflaggedOption extends Option {
      * @param defaultValue the default value for this parameter.
      * @see #setDefault(String)
      */
+    @Impure
     public UnflaggedOption setDefault(String defaultValue) {
     	_setDefault(defaultValue);
     	return (this);
@@ -233,6 +250,7 @@ public final class UnflaggedOption extends Option {
      * @param defaultValues the default values for this parameter.
      * @see #setDefault(String)
      */
+    @Impure
     public UnflaggedOption setDefault(String[] defaultValues) {
     	_setDefault(defaultValues);
     	return (this);

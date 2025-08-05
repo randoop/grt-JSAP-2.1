@@ -6,6 +6,7 @@
 
 package com.martiansoftware.jsap.defaultsources;
 
+import org.checkerframework.dataflow.qual.Impure;
 import junit.framework.TestCase;
 import com.martiansoftware.jsap.JSAP;
 import com.martiansoftware.jsap.JSAPResult;
@@ -20,6 +21,7 @@ import java.util.Properties;
  */
 public class TestPropertyDefaultSource extends TestCase {
 
+    @Impure
     public void testUnexpectedProperties() {
         JSAP jsap = new JSAP();
         try {

@@ -5,6 +5,9 @@
  */
 
 package com.martiansoftware.jsap;
+import org.checkerframework.dataflow.qual.SideEffectFree;
+import org.checkerframework.dataflow.qual.Pure;
+import org.checkerframework.dataflow.qual.Impure;
 
 /**
  * An exception indicating that a parameter has illegally been declared multiple
@@ -30,6 +33,8 @@ public class IllegalMultipleDeclarationException extends JSAPException {
      * @param paramID the unique ID of the parameter that was illegally declared
      * more than once.
      */
+    @SideEffectFree
+    @Impure
     public IllegalMultipleDeclarationException(String paramID) {
         super("Parameter '" + paramID + "' cannot be declared more than once.");
         this.id = paramID;
@@ -41,6 +46,7 @@ public class IllegalMultipleDeclarationException extends JSAPException {
      * @return the unique ID of the parameter that was illegally declared more
      * than once.
      */
+    @Pure
     public String getID() {
         return (this.id);
     }

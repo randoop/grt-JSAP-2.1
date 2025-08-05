@@ -6,6 +6,7 @@
 
 package com.martiansoftware.jsap.stringparsers;
 
+import org.checkerframework.dataflow.qual.Impure;
 import junit.framework.TestCase;
 import java.awt.Color;
 import com.martiansoftware.jsap.JSAPException;
@@ -21,6 +22,7 @@ public class TestColorStringParser extends TestCase {
      * Constructor for TestColorStringParser.
      * @param arg0 name of this test
      */
+    @Impure
     public TestColorStringParser(String arg0) {
         super(arg0);
     }
@@ -28,6 +30,7 @@ public class TestColorStringParser extends TestCase {
     /**
      * Tests the ability to parse tuples of integers representing RGB values.
      */
+    @Impure
     public void testIntegerRGB() {
 
         Color c = new Color(12, 34, 56);
@@ -60,6 +63,7 @@ public class TestColorStringParser extends TestCase {
     /**
      * Tests the ability to parse tuples of floats representing RGB values.
      */
+    @Impure
     public void testFloatRGB() {
         Color c = new Color(0.12f, 0.34f, 0.56f);
         ColorStringParser parser = ColorStringParser.getParser();
@@ -83,6 +87,7 @@ public class TestColorStringParser extends TestCase {
     /**
      * Tests the ability to parse hexadecimal strings as RGB values.
      */
+    @Impure
     public void testHexRGB() {
         Color c = new Color(255, 255, 255);
         ColorStringParser parser = ColorStringParser.getParser();
@@ -99,6 +104,7 @@ public class TestColorStringParser extends TestCase {
     /**
      * Tests the ability to parse color names as in java.awt.Color fields.
      */
+    @Impure
     public void testByName() {
         Color c = new Color(255, 255, 255);
         ColorStringParser parser = ColorStringParser.getParser();

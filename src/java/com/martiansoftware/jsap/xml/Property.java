@@ -4,6 +4,8 @@
  * LICENSE.TXT file.
  */
 package com.martiansoftware.jsap.xml;
+import org.checkerframework.dataflow.qual.Impure;
+import org.checkerframework.dataflow.qual.Pure;
 
 /**
  * Provides support for loading JSAP configurations at runtime
@@ -17,18 +19,22 @@ class Property {
 	private String name = null;
 	private String value = null;
 
+	@Pure
 	public String getName() {
 		return name;
 	}
 
+	@Impure
 	public void setName(String name) {
 		this.name = name;
 	}
 
+	@Pure
 	public String getValue() {
 		return value;
 	}
 
+	@Impure
 	public void setValue(String value) {
 		this.value = value;
 	}

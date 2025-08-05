@@ -5,6 +5,8 @@
  */
 
 package com.martiansoftware.jsap;
+import org.checkerframework.dataflow.qual.SideEffectFree;
+import org.checkerframework.dataflow.qual.Impure;
 
 /**
  * A JSAPException subclass notifying the application of a parse error.
@@ -19,6 +21,8 @@ public class ParseException extends JSAPException {
     /**
      * Creates a new ParseException.
      */
+    @SideEffectFree
+    @Impure
     public ParseException() {
         super();
     }
@@ -27,6 +31,8 @@ public class ParseException extends JSAPException {
      * Creates a new ParseException with the specified message.
      * @param msg the message for this ParseException.
      */
+    @SideEffectFree
+    @Impure
     public ParseException(String msg) {
         super(msg);
     }
@@ -35,6 +41,8 @@ public class ParseException extends JSAPException {
      * Creates a new ParseException encapsulating the specified Throwable.
      * @param cause the Throwable to encapsulate.
      */
+    @SideEffectFree
+    @Impure
     public ParseException(Throwable cause) {
         super(cause);
     }
@@ -45,6 +53,8 @@ public class ParseException extends JSAPException {
      * @param msg the message for this ParseException.
      * @param cause the Throwable to encapsulate.
      */
+    @SideEffectFree
+    @Impure
     public ParseException(String msg, Throwable cause) {
         super(msg, cause);
     }

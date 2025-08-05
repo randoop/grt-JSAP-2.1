@@ -6,6 +6,9 @@
 
 package com.martiansoftware.jsap.stringparsers;
 
+import org.checkerframework.dataflow.qual.SideEffectFree;
+import org.checkerframework.dataflow.qual.Impure;
+import org.checkerframework.dataflow.qual.Pure;
 import com.martiansoftware.jsap.StringParser;
 import com.martiansoftware.jsap.ParseException;
 
@@ -29,6 +32,7 @@ public class ByteStringParser extends StringParser {
 	 * @return a {@link ByteStringParser}.
 	 */
 
+    @Pure
     public static ByteStringParser getParser() {
 		return INSTANCE;
 	}
@@ -37,6 +41,7 @@ public class ByteStringParser extends StringParser {
      * Creates a new ByteStringParser.
      * @deprecated Use {@link #getParser()} or, even better, {@link com.martiansoftware.jsap.JSAP#BYTE_PARSER}.
      */
+    @Impure
     public ByteStringParser() {
         super();
     }
@@ -54,6 +59,8 @@ public class ByteStringParser extends StringParser {
      * @see java.lang.Byte
      * @see com.martiansoftware.jsap.StringParser#parse(String)
      */
+    @SideEffectFree
+    @Impure
     public Object parse(String arg) throws ParseException {
         Byte result = null;
         try {

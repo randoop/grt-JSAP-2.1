@@ -5,6 +5,7 @@
  */
 
 package com.martiansoftware.jsap;
+import org.checkerframework.dataflow.qual.Impure;
 
 /**
  * An interface describing an object as being able to produce a set of default
@@ -25,6 +26,7 @@ public interface DefaultSource {
      * specified IDMap.
      * @see com.martiansoftware.jsap.ExceptionMap#addException(String,Exception)
      */
+    @Impure
     Defaults getDefaults(IDMap idMap, ExceptionMap exceptionMap);
 
 }

@@ -6,6 +6,7 @@
 
 package com.martiansoftware.jsap.stringparsers;
 
+import org.checkerframework.dataflow.qual.Impure;
 import com.martiansoftware.jsap.JSAPException;
 
 import junit.framework.TestCase;
@@ -20,6 +21,7 @@ public class TestLongStringParser extends TestCase {
      * Constructor for TestLongStringParser.
      * @param arg0 name of this test
      */
+    @Impure
     public TestLongStringParser(String arg0) {
         super(arg0);
     }
@@ -27,6 +29,7 @@ public class TestLongStringParser extends TestCase {
     /**
      * Tests the ability to parse tuples of integers representing RGB values.
      */
+    @Impure
     public void testBasicParse() {
 
         LongStringParser lsp = LongStringParser.getParser();

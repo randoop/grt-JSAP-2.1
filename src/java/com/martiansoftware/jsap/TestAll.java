@@ -6,6 +6,7 @@
 
 package com.martiansoftware.jsap;
 
+import org.checkerframework.dataflow.qual.Impure;
 import junit.framework.Test;
 import junit.framework.TestCase;
 import junit.framework.TestSuite;
@@ -22,6 +23,7 @@ public class TestAll extends TestCase {
      * @return a collection of all the JSAP tests, including those in
      * subpackages.
      */
+    @Impure
     public static Test suite() {
         TestSuite suite = new TestSuite("All JUnit Tests");
         suite.addTest(TestSwitch.suite());

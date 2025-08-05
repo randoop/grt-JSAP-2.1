@@ -6,6 +6,8 @@
 
 package com.martiansoftware.jsap.stringparsers;
 
+import org.checkerframework.dataflow.qual.Impure;
+import org.checkerframework.dataflow.qual.Pure;
 import com.martiansoftware.jsap.StringParser;
 import com.martiansoftware.jsap.ParseException;
 
@@ -33,6 +35,7 @@ public class FloatStringParser extends StringParser {
 	 * @return a {@link FloatStringParser}.
 	 */
 
+    @Pure
     public static FloatStringParser getParser() {
 		return INSTANCE;
 	}
@@ -41,6 +44,7 @@ public class FloatStringParser extends StringParser {
      * Creates a new FloatStringParser.
      * @deprecated Use {@link #getParser()} or, even better, {@link com.martiansoftware.jsap.JSAP#FLOAT_PARSER}.
      */
+    @Impure
     public FloatStringParser() {
         super();
     }
@@ -60,6 +64,7 @@ public class FloatStringParser extends StringParser {
      * @see java.lang.Float
      * @see com.martiansoftware.jsap.StringParser#parse(String)
      */
+    @Impure
     public Object parse(String arg) throws ParseException {
         Float result = null;
         try {

@@ -5,6 +5,7 @@
  */
 package com.martiansoftware.jsap.xml;
 
+import org.checkerframework.dataflow.qual.Impure;
 import com.thoughtworks.xstream.XStream;
 import com.thoughtworks.xstream.io.xml.DomDriver;
 
@@ -17,6 +18,7 @@ import com.thoughtworks.xstream.io.xml.DomDriver;
  */
 class JSAPXStream extends XStream {
 
+	@Impure
 	public JSAPXStream() {
 		super(new DomDriver());
 		alias("jsap", JSAPConfig.class);

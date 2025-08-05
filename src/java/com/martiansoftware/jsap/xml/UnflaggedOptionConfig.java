@@ -5,6 +5,9 @@
  */
 package com.martiansoftware.jsap.xml;
 
+import org.checkerframework.dataflow.qual.SideEffectFree;
+import org.checkerframework.dataflow.qual.Impure;
+import org.checkerframework.dataflow.qual.Pure;
 import com.martiansoftware.jsap.Parameter;
 import com.martiansoftware.jsap.UnflaggedOption;
 import com.martiansoftware.jsap.JSAP;
@@ -25,58 +28,73 @@ class UnflaggedOptionConfig extends ParameterConfig {
 	private boolean required = JSAP.NOT_REQUIRED;
 	private String usageName = null;
 	
+	@SideEffectFree
+	@Impure
 	public UnflaggedOptionConfig() {
 		super();
 	}
 
+	@Pure
 	public boolean isGreedy() {
 		return greedy;
 	}
 
+	@Impure
 	public void setGreedy(boolean greedy) {
 		this.greedy = greedy;
 	}
 
+	@Pure
 	public boolean isList() {
 		return list;
 	}
 
+	@Impure
 	public void setList(boolean list) {
 		this.list = list;
 	}
 
+	@Pure
 	public char getListSeparator() {
 		return listSeparator;
 	}
 
+	@Impure
 	public void setListSeparator(char listSeparator) {
 		this.listSeparator = listSeparator;
 	}
 
+	@Pure
 	public boolean isRequired() {
 		return required;
 	}
 
+	@Impure
 	public void setRequired(boolean required) {
 		this.required = required;
 	}
 
+	@Pure
 	public StringParserConfig getStringParser() {
 		return stringParser;
 	}
 
+	@Impure
 	public void setStringParser(StringParserConfig stringParser) {
 		this.stringParser = stringParser;
 	}
 	
+	@Pure
 	public String getUsageName() {
 		return usageName;
 	}
 
+	@Impure
 	public void setUsageName(String usageName) {
 		this.usageName = usageName;
 	}
 	
+	@Impure
 	public Parameter getConfiguredParameter() {
 		UnflaggedOption result = new UnflaggedOption(getId());
 		super.configure(result);

@@ -6,6 +6,9 @@
 
 package com.martiansoftware.jsap.stringparsers;
 
+import org.checkerframework.dataflow.qual.Impure;
+import org.checkerframework.dataflow.qual.SideEffectFree;
+import org.checkerframework.dataflow.qual.Pure;
 import com.martiansoftware.jsap.JSAP;
 import com.martiansoftware.jsap.PropertyStringParser;
 import com.martiansoftware.jsap.ParseException;
@@ -39,6 +42,7 @@ public class FileStringParser extends PropertyStringParser {
 	/** Creates a new FileStringParser.
 	 * @deprecated use {@link #getParser()}.
 	 */
+	@Impure
 	public FileStringParser() {
 		super();
 	}
@@ -46,10 +50,12 @@ public class FileStringParser extends PropertyStringParser {
 	/** Returns a new {@link FileStringParser}.
 	 * @return a new {@link FileStringParser}.
 	 */
+	@Impure
 	public static FileStringParser getParser() {
 		return new FileStringParser();
 	}
 
+	@Impure
 	public void setUp() throws ParseException {
 		BooleanStringParser bool = JSAP.BOOLEAN_PARSER;
 		setMustExist(((Boolean) bool.parse(getProperty(MUSTEXIST, (new Boolean(mustExist)).toString()))).booleanValue());
@@ -57,33 +63,40 @@ public class FileStringParser extends PropertyStringParser {
 		setMustBeFile(((Boolean) bool.parse(getProperty(MUSTBEFILE, (new Boolean(mustBeFile)).toString()))).booleanValue());
 	}
 
+	@Impure
 	public FileStringParser setMustBeDirectory(boolean mustBeDirectory) {
 		this.mustBeDirectory = mustBeDirectory;
         return this;
 	}
 
+	@Impure
 	public FileStringParser setMustBeFile(boolean mustBeFile) {
 		this.mustBeFile = mustBeFile;
         return this;
 	}
 
+	@Impure
 	public FileStringParser setMustExist(boolean mustExist) {
 		this.mustExist = mustExist;
         return this;
 	}
 
+	@Pure
 	public boolean mustBeDirectory() {
 		return (mustBeDirectory);
 	}
 
+	@Pure
 	public boolean mustBeFile() {
 		return (mustBeFile);
 	}
 
+	@Pure
 	public boolean mustExist() {
 		return (mustExist);
 	}
 
+	@SideEffectFree
 	public void tearDown() {
 	}
 
@@ -101,6 +114,8 @@ public class FileStringParser extends PropertyStringParser {
 	 * @see java.io File
 	 * @see com.martiansoftware.jsap.StringParser#parse(String)
 	 */
+	@SideEffectFree
+	@Impure
 	public Object parse(String arg) throws ParseException {
 		File result = null;
 		try {

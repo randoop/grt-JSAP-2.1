@@ -6,6 +6,8 @@
 
 package com.martiansoftware.jsap.ant;
 
+import org.checkerframework.dataflow.qual.Impure;
+import org.checkerframework.dataflow.qual.SideEffectFree;
 import java.io.BufferedOutputStream;
 import java.io.File;
 import java.io.FileOutputStream;
@@ -289,6 +291,7 @@ public class JSAPAntTask extends Task {
      * &lt;jsap&gt; section in an
      * ant built file.
      */
+    @Impure
     public JSAPAntTask() {
         parameterConfigs = new Vector();
     }
@@ -298,6 +301,7 @@ public class JSAPAntTask extends Task {
      * false.
      * @param isPublic if true, the generated JSAP will be declared public.
      */
+    @Impure
     public void setPublic(boolean isPublic) {
         this.isPublic = isPublic;
     }
@@ -308,6 +312,7 @@ public class JSAPAntTask extends Task {
      * @param srcDir the top-level source directory under which the generated
      * JSAP class file should be written.
      */
+    @Impure
     public void setSrcdir(File srcDir) {
         this.srcDir = srcDir;
     }
@@ -316,6 +321,7 @@ public class JSAPAntTask extends Task {
      * Sets the full classname for the generated JSAP.
      * @param className the full classname for the generated JSAP.
      */
+    @Impure
     public void setClassname(String className) {
         this.className = className.trim();
     }
@@ -325,6 +331,7 @@ public class JSAPAntTask extends Task {
      * @param flaggedOptionConfig the nested FlaggedOptionConfiguration to add
      * to the generated JSAP.
      */
+    @Impure
     public void addConfiguredFlaggedoption(FlaggedOptionConfiguration flaggedOptionConfig) {
         containsFlaggedOptions = true;
         parameterConfigs.add(flaggedOptionConfig);
@@ -335,6 +342,7 @@ public class JSAPAntTask extends Task {
      * @param unflaggedOptionConfig the nested UnflaggedOptionConfiguration to
      * add to the generated JSAP.
      */
+    @Impure
     public void addConfiguredUnflaggedoption(UnflaggedOptionConfiguration unflaggedOptionConfig) {
         containsUnflaggedOptions = true;
         parameterConfigs.add(unflaggedOptionConfig);
@@ -345,6 +353,7 @@ public class JSAPAntTask extends Task {
      * @param switchConfig the nested SwitchConfiguration to add to the
      * generated JSAP.
      */
+    @Impure
     public void addConfiguredSwitch(SwitchConfiguration switchConfig) {
         containsSwitches = true;
         parameterConfigs.add(switchConfig);
@@ -358,6 +367,7 @@ public class JSAPAntTask extends Task {
      * @throws JSAPException if there are any problems with the specified
      * configuration.
      */
+    @Impure
     private void buildJSAP() throws JSAPException {
         JSAP jsap = new JSAP();
         for (Enumeration e = parameterConfigs.elements();
@@ -378,6 +388,7 @@ public class JSAPAntTask extends Task {
      * Generates a JSAP java file that implements the specified configuration.
      * @throws IOException if an I/O error occurs.
      */
+    @Impure
     private void writeJSAP() throws IOException {
         int lastDotPos = className.lastIndexOf(".");
         String packageName = "";
@@ -417,6 +428,7 @@ public class JSAPAntTask extends Task {
      * @param s the String to represent in proper case.
      * @return the specified String with the first letter capitalized.
      */
+    @SideEffectFree
     private String properCase(String s) {
         String result = null;
         if (s != null) {
@@ -439,6 +451,7 @@ public class JSAPAntTask extends Task {
      * @param out the PrintStream to which the java source should be written.
      * @throws IOException if an I/O error occurs.
      */
+    @Impure
     private void createJavaFile(
         String shortClassName,
         String packageName,
@@ -519,6 +532,7 @@ public class JSAPAntTask extends Task {
      * that implements the configuration specified in the ant build file.
      * @throws BuildException if unsuccessful for any reason.
      */
+    @Impure
     public void execute() throws BuildException {
         if (srcDir == null) {
             throw (new BuildException("srcdir is required."));

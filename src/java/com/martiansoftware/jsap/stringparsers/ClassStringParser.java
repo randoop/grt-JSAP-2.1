@@ -6,6 +6,8 @@
 
 package com.martiansoftware.jsap.stringparsers;
 
+import org.checkerframework.dataflow.qual.Impure;
+import org.checkerframework.dataflow.qual.Pure;
 import com.martiansoftware.jsap.StringParser;
 import com.martiansoftware.jsap.ParseException;
 
@@ -36,6 +38,7 @@ public class ClassStringParser extends StringParser {
 	 * @return a {@link ClassStringParser}.
 	 */
 
+    @Pure
     public static ClassStringParser getParser() {
 		return INSTANCE;
 	}
@@ -44,6 +47,7 @@ public class ClassStringParser extends StringParser {
      * Creates a new ClassStringParser.
      * @deprecated Use {@link #getParser()} or, even better, {@link com.martiansoftware.jsap.JSAP#CLASS_PARSER}.
      */
+    @Impure
     public ClassStringParser() {
         super();
     }
@@ -64,6 +68,7 @@ public class ClassStringParser extends StringParser {
      * @see java.lang.Class
      * @see com.martiansoftware.jsap.StringParser#parse(String)
      */
+    @Impure
     public Object parse(String arg) throws ParseException {
         Class result = null;
         try {

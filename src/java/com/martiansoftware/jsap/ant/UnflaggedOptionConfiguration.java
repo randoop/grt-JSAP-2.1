@@ -6,6 +6,8 @@
 
 package com.martiansoftware.jsap.ant;
 
+import org.checkerframework.dataflow.qual.Impure;
+import org.checkerframework.dataflow.qual.Pure;
 import java.io.PrintStream;
 
 import com.martiansoftware.jsap.Parameter;
@@ -35,6 +37,7 @@ public class UnflaggedOptionConfiguration extends OptionConfiguration {
     /**
      * Creates a new UnflaggedOptionConfiguration.
      */
+    @Impure
     public UnflaggedOptionConfiguration() {
         super();
     }
@@ -45,6 +48,7 @@ public class UnflaggedOptionConfiguration extends OptionConfiguration {
      * line.
      * @param greedy if true, this UnflaggedOption should be greedy.
      */
+    @Impure
     public void setGreedy(boolean greedy) {
         this.greedy = greedy;
     }
@@ -53,6 +57,7 @@ public class UnflaggedOptionConfiguration extends OptionConfiguration {
      * Returns a boolean indicating whether this UnflaggedOption is greedy.
      * @return a boolean indicating whether this UnflaggedOption is greedy.
      */
+    @Pure
     public boolean getGreedy() {
         return (greedy);
     }
@@ -61,6 +66,7 @@ public class UnflaggedOptionConfiguration extends OptionConfiguration {
      * Returns an UnflaggedOption configured according to this configuration.
      * @return an UnflaggedOption configured according to this configuration.
      */
+    @Impure
     public Parameter getParameter() {
         UnflaggedOption result = new UnflaggedOption(this.getId());
 
@@ -82,6 +88,7 @@ public class UnflaggedOptionConfiguration extends OptionConfiguration {
      * @param methodName the name of the method to generate
      * @param out the PrintStream to which the java source code will be written.
      */
+    @Impure
     public void createMethod(String methodName, PrintStream out)
         {
 

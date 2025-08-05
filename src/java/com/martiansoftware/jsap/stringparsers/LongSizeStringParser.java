@@ -6,6 +6,8 @@
 
 package com.martiansoftware.jsap.stringparsers;
 
+import org.checkerframework.dataflow.qual.Impure;
+import org.checkerframework.dataflow.qual.Pure;
 import java.math.BigInteger;
 import java.util.HashMap;
 import java.util.regex.Matcher;
@@ -36,6 +38,7 @@ public class LongSizeStringParser extends StringParser {
 	/** The only instance of this parser. Aliased to <code>JSAP.LONG_SIZE_PARSER</code>. */
 	final static LongSizeStringParser INSTANCE = new LongSizeStringParser();
 	
+	@Impure
 	private LongSizeStringParser() {}
 	
 	/** Returns the only instance of a {@link LongSizeStringParser}.
@@ -46,11 +49,13 @@ public class LongSizeStringParser extends StringParser {
 	 *  
 	 * @return the only instance of a {@link LongSizeStringParser}.
 	 */
+	@Pure
 	public static LongSizeStringParser getParser() {
 		return INSTANCE;
 	}
 	
 	
+	@Impure
 	public Object parse( String arg ) throws ParseException {
 		return new Long( parseSize( arg ) );
 	}
@@ -86,6 +91,7 @@ public class LongSizeStringParser extends StringParser {
 	 * the resulting size is larger than {@link Long#MAX_VALUE}.
 	 */
 		
+	@Impure
 	public static long parseSize( final CharSequence s ) throws ParseException {
 		final Matcher m = PARSE_SIZE_REGEX.matcher( s );
 		if ( ! m.matches() ) throw new ParseException( "Invalid size specification '" + s + "'." );

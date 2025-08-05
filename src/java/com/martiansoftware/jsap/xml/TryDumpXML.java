@@ -5,6 +5,7 @@
  */
 package com.martiansoftware.jsap.xml;
 
+import org.checkerframework.dataflow.qual.Impure;
 import java.util.ArrayList;
 
 /**
@@ -14,6 +15,7 @@ import java.util.ArrayList;
  */
 public class TryDumpXML {
 
+	@Impure
 	public static void main(String[] args) throws Exception {
 		JSAPXStream jsx = new JSAPXStream();
 		JSAPConfig jc = new JSAPConfig();

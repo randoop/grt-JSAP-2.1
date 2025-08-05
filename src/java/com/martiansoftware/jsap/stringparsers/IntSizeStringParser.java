@@ -6,6 +6,8 @@
 
 package com.martiansoftware.jsap.stringparsers;
 
+import org.checkerframework.dataflow.qual.Impure;
+import org.checkerframework.dataflow.qual.Pure;
 import com.martiansoftware.jsap.ParseException;
 import com.martiansoftware.jsap.StringParser;
 
@@ -20,6 +22,7 @@ public class IntSizeStringParser extends StringParser {
 	/** The only instance of this parser. Aliased to <code>JSAP.INT_SIZE_PARSER</code>. */
 	final static IntSizeStringParser INSTANCE = new IntSizeStringParser();
 	
+	@Impure
 	private IntSizeStringParser() {}
 	
 	
@@ -31,10 +34,12 @@ public class IntSizeStringParser extends StringParser {
 	 *  
 	 * @return the only instance of an {@link IntSizeStringParser}.
 	 */
+	@Pure
 	public static IntSizeStringParser getParser() {
 		return INSTANCE;
 	}
 
+	@Impure
 	public Object parse( String arg ) throws ParseException {
 		final long size = LongSizeStringParser.parseSize( arg );
 		if ( size > Integer.MAX_VALUE ) throw new ParseException( "Integer size '" + arg + "' is too big." );

@@ -5,6 +5,7 @@
  */
 package com.martiansoftware.jsap.xml;
 
+import org.checkerframework.dataflow.qual.Impure;
 import com.martiansoftware.jsap.JSAP;
 
 /**
@@ -14,6 +15,7 @@ import com.martiansoftware.jsap.JSAP;
  */
 public class TryLoadXML {
 
+	@Impure
 	public static void main(String[] args) throws Exception {
 		JSAP jsap = new JSAP("com/martiansoftware/jsap/xml/silly-example.xml");
 		System.out.println(jsap.getHelp());

@@ -5,6 +5,9 @@
  */
 package com.martiansoftware.jsap.xml;
 
+import org.checkerframework.dataflow.qual.SideEffectFree;
+import org.checkerframework.dataflow.qual.Impure;
+import org.checkerframework.dataflow.qual.Pure;
 import java.io.IOException;
 import java.io.InputStreamReader;
 import java.net.URL;
@@ -35,6 +38,7 @@ public class JSAPConfig {
 	 * @throws IOException if an I/O error occurs
 	 * @throws JSAPException if the configuration is not valid
 	 */
+	@Impure
 	public static void configure(JSAP jsapToConfigure, URL jsapXML) throws IOException, JSAPException {
 		JSAPXStream jsx = new JSAPXStream();
 		InputStreamReader in = new InputStreamReader(jsapXML.openStream());
@@ -50,26 +54,32 @@ public class JSAPConfig {
 		jsapToConfigure.setUsage(config.getUsage());
 	}
 	
+	@Pure
 	public String getHelp() {
 		return help;
 	}
 
+	@Impure
 	public void setHelp(String help) {
 		this.help = help;
 	}
 
+	@Pure
 	public String getUsage() {
 		return usage;
 	}
 
+	@Impure
 	public void setUsage(String usage) {
 		this.usage = usage;
 	}
 	
+	@Impure
 	public void addParameter(ParameterConfig config) {
 		parameters.add(config);
 	}
 	
+	@SideEffectFree
 	public Iterator parameters() {
 		return (parameters.iterator());
 	}

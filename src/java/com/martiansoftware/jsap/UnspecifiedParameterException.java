@@ -5,6 +5,8 @@
  */
 
 package com.martiansoftware.jsap;
+import org.checkerframework.dataflow.qual.Pure;
+import org.checkerframework.dataflow.qual.SideEffectFree;
 
 /** An exception thrown when an argument that requires a conversion
  * (e.g., an integer) has no associated value, but it is retrieved
@@ -23,6 +25,7 @@ public class UnspecifiedParameterException extends RuntimeException {
      * specified parameter.
      * @param paramID the unique ID of the parameter whose retrieval was attempted.
      */
+    @SideEffectFree
     public UnspecifiedParameterException(String paramID) {
         super("Parameter '" + paramID + "' has no associated value.");
         this.id = paramID;
@@ -32,6 +35,7 @@ public class UnspecifiedParameterException extends RuntimeException {
      * Returns the unique ID of the parameter whose retrieval was attempted.
      * @return the unique ID of the parameter whose retrieval was attempted.
      */
+    @Pure
     public String getID() {
         return (this.id);
     }

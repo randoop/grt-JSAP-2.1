@@ -6,6 +6,9 @@
 
 package com.martiansoftware.jsap;
 
+import org.checkerframework.dataflow.qual.Impure;
+import org.checkerframework.dataflow.qual.Pure;
+import org.checkerframework.dataflow.qual.SideEffectFree;
 import java.util.Map;
 import java.io.File;
 import java.math.BigDecimal;
@@ -67,6 +70,7 @@ public class JSAPResult implements ExceptionMap {
     /**
      *  Creates new JSAPResult
      */
+    @Impure
     protected JSAPResult() {
         allResults = new java.util.HashMap();
         allExceptions = new java.util.HashMap();
@@ -81,6 +85,7 @@ public class JSAPResult implements ExceptionMap {
      * @param valuesFromUser if true, values subsequently added to
      * this JSAPResult originated from the user.
      */
+    @Impure
     void setValuesFromUser(boolean valuesFromUser) {
     	this.valuesFromUser = valuesFromUser;
     }
@@ -97,6 +102,7 @@ public class JSAPResult implements ExceptionMap {
      * @return true if there are any values in this JSAPResult associated
      * with the specified ID.
      */
+    @Pure
     public boolean contains(String id) {
     	return (allResults.containsKey(id));
     }
@@ -109,6 +115,7 @@ public class JSAPResult implements ExceptionMap {
      * @param id the ID to check
      * @return indication of whether the user specified a value for the specified id.
      */
+    @Pure
     public boolean userSpecified(String id) {
     	return (userSpecifiedIDs.contains(id));
     }
@@ -121,6 +128,7 @@ public class JSAPResult implements ExceptionMap {
      * @param values a List containing the additional values to associate
      * with the specified ID.
      */
+    @Impure
     protected void add(String id, List values) {
         List al = null;
         if (allResults.containsKey(id)) {
@@ -145,6 +153,7 @@ public class JSAPResult implements ExceptionMap {
      * @param exception the exception to associate with the specified key.
      * @see com.martiansoftware.jsap.ExceptionMap#addException(String,Exception)
      */
+    @Impure
     public void addException(String id, Exception exception) {
         List el = null;
         if (allExceptions.containsKey(id)) {
@@ -167,6 +176,7 @@ public class JSAPResult implements ExceptionMap {
      * more than one object is
      * expected, call getObjectArray() instead.
      */
+    @Pure
     public Object getObject(String id) {
         Object result = null;
         List al = (List) allResults.get(id);
@@ -186,6 +196,7 @@ public class JSAPResult implements ExceptionMap {
      * currently associated with
      * the specified ID, an empty (zero-length) array is returned.
      */
+    @SideEffectFree
     public Object[] getObjectArray(String id) {
         List al = (List) allResults.get(id);
         if (al == null) {
@@ -216,6 +227,7 @@ public class JSAPResult implements ExceptionMap {
      * runtime type of the specified
      * array and the size of this list..
      */
+    @SideEffectFree
     public Object[] getObjectArray(String id, Object[] a) {
         List al = (List) allResults.get(id);
         if (al == null) {
@@ -231,6 +243,8 @@ public class JSAPResult implements ExceptionMap {
      * @see #getBoolean(String, boolean)
      * @see #getBooleanArray(String)
      */
+    @Pure
+    @Impure
     public boolean getBoolean(String id) {
     	Boolean b = (Boolean) qualifiedSwitches.get(id);
     	if (b == null) {
@@ -260,6 +274,8 @@ public class JSAPResult implements ExceptionMap {
      * @see #getBoolean(String)
      * @see #getBooleanArray(String)
      */
+    @Pure
+    @Impure
     public boolean getBoolean(String id, boolean defaultValue) {
         Boolean b = (Boolean) qualifiedSwitches.get(id); 
         if (b == null) {
@@ -280,6 +296,7 @@ public class JSAPResult implements ExceptionMap {
      * @see #getBoolean(String)
      * @see #getBoolean(String,boolean)
      */
+    @Impure
     public boolean[] getBooleanArray(String id) {
         Boolean[] tmp = (Boolean[]) getObjectArray(id, new Boolean[0]);
         int tmplength = tmp.length;
@@ -297,6 +314,8 @@ public class JSAPResult implements ExceptionMap {
      * @see #getInt(String,int)
      * @see #getIntArray(String)
      */
+    @Pure
+    @Impure
     public int getInt(String id) {
     	if (! contains(id)) throw new UnspecifiedParameterException(id);
         return (((Integer) getObject(id)).intValue());
@@ -322,6 +341,8 @@ public class JSAPResult implements ExceptionMap {
      * @see #getInt(String)
      * @see #getIntArray(String)
      */
+    @Pure
+    @Impure
     public int getInt(String id, int defaultValue) {
         Integer result = (Integer) getObject(id);
         return ((result == null) ? defaultValue : result.intValue());
@@ -335,6 +356,7 @@ public class JSAPResult implements ExceptionMap {
      *         or null is no such value is present or the ID does not belong
      *         to a QualifiedSwitch
      */
+    @Pure
     public String getQualifiedSwitchValue(String id) {
     	Object result = null;
     	List al = (List) allResults.get(id);
@@ -357,6 +379,7 @@ public class JSAPResult implements ExceptionMap {
      * @see #getInt(String)
      * @see #getInt(String,int)
      */
+    @Impure
     public int[] getIntArray(String id) {
         Integer[] tmp = (Integer[]) getObjectArray(id, new Integer[0]);
         int tmplength = tmp.length;
@@ -374,6 +397,8 @@ public class JSAPResult implements ExceptionMap {
      * @see #getLong(String,long)
      * @see #getLongArray(String)
      */
+    @Pure
+    @Impure
     public long getLong(String id) {
     	if (! contains(id)) throw new UnspecifiedParameterException(id);
         return (((Long) getObject(id)).longValue());
@@ -399,6 +424,8 @@ public class JSAPResult implements ExceptionMap {
      * @see #getLong(String)
      * @see #getLongArray(String)
      */
+    @Pure
+    @Impure
     public long getLong(String id, long defaultValue) {
         Long result = (Long) getObject(id);
         return ((result == null) ? defaultValue : result.longValue());
@@ -416,6 +443,7 @@ public class JSAPResult implements ExceptionMap {
      * @see #getLong(String)
      * @see #getLong(String,long)
      */
+    @Impure
     public long[] getLongArray(String id) {
         Long[] tmp = (Long[]) getObjectArray(id, new Long[0]);
         int tmplength = tmp.length;
@@ -437,6 +465,8 @@ public class JSAPResult implements ExceptionMap {
      * @see #getByte(String,byte)
      * @see #getByteArray(String)
      */
+    @Pure
+    @Impure
     public byte getByte(String id) {
     	if (! contains(id)) throw new UnspecifiedParameterException(id);
         return (((Byte) getObject(id)).byteValue());
@@ -462,6 +492,8 @@ public class JSAPResult implements ExceptionMap {
      * @see #getByte(String)
      * @see #getByteArray(String)
      */
+    @Pure
+    @Impure
     public byte getByte(String id, byte defaultValue) {
         Byte result = (Byte) getObject(id);
         return ((result == null) ? defaultValue : result.byteValue());
@@ -479,6 +511,7 @@ public class JSAPResult implements ExceptionMap {
      * @see #getByte(String)
      * @see #getByte(String,byte)
      */
+    @Impure
     public byte[] getByteArray(String id) {
         Byte[] tmp = (Byte[]) getObjectArray(id, new Byte[0]);
         int tmplength = tmp.length;
@@ -496,6 +529,8 @@ public class JSAPResult implements ExceptionMap {
      * @see #getChar(String,char)
      * @see #getCharArray(String)
      */
+    @Pure
+    @Impure
     public char getChar(String id) {
     	if (! contains(id)) throw new UnspecifiedParameterException(id);
         return (((Character) getObject(id)).charValue());
@@ -521,6 +556,8 @@ public class JSAPResult implements ExceptionMap {
      * @see #getChar(String)
      * @see #getCharArray(String)
      */
+    @Pure
+    @Impure
     public char getChar(String id, char defaultValue) {
         Character result = (Character) getObject(id);
         return ((result == null) ? defaultValue : result.charValue());
@@ -538,6 +575,7 @@ public class JSAPResult implements ExceptionMap {
      * @see #getChar(String)
      * @see #getChar(String,char)
      */
+    @Impure
     public char[] getCharArray(String id) {
         Character[] tmp = (Character[]) getObjectArray(id, new Character[0]);
         int tmplength = tmp.length;
@@ -555,6 +593,8 @@ public class JSAPResult implements ExceptionMap {
      * @see #getShort(String,short)
      * @see #getShortArray(String)
      */
+    @Pure
+    @Impure
     public short getShort(String id) {
     	if (! contains(id)) throw new UnspecifiedParameterException(id);
         return (((Short) getObject(id)).shortValue());
@@ -580,6 +620,8 @@ public class JSAPResult implements ExceptionMap {
      * @see #getShort(String)
      * @see #getShortArray(String)
      */
+    @Pure
+    @Impure
     public short getShort(String id, short defaultValue) {
         Short result = (Short) getObject(id);
         return ((result == null) ? defaultValue : result.shortValue());
@@ -597,6 +639,7 @@ public class JSAPResult implements ExceptionMap {
      * @see #getShort(String)
      * @see #getShort(String,short)
      */
+    @Impure
     public short[] getShortArray(String id) {
         Short[] tmp = (Short[]) getObjectArray(id, new Short[0]);
         int tmplength = tmp.length;
@@ -614,6 +657,8 @@ public class JSAPResult implements ExceptionMap {
      * @see #getDouble(String,double)
      * @see #getDoubleArray(String)
      */
+    @Pure
+    @Impure
     public double getDouble(String id) {
     	if (! contains(id)) throw new UnspecifiedParameterException(id);
         return (((Double) getObject(id)).doubleValue());
@@ -639,6 +684,8 @@ public class JSAPResult implements ExceptionMap {
      * @see #getDouble(String)
      * @see #getDoubleArray(String)
      */
+    @Pure
+    @Impure
     public double getDouble(String id, double defaultValue) {
         Double result = (Double) getObject(id);
         return ((result == null) ? defaultValue : result.doubleValue());
@@ -656,6 +703,7 @@ public class JSAPResult implements ExceptionMap {
      * @see #getDouble(String)
      * @see #getDouble(String,double)
      */
+    @Impure
     public double[] getDoubleArray(String id) {
         Double[] tmp = (Double[]) getObjectArray(id, new Double[0]);
         int tmplength = tmp.length;
@@ -673,6 +721,8 @@ public class JSAPResult implements ExceptionMap {
      * @see #getFloat(String,float)
      * @see #getFloatArray(String)
      */
+    @Pure
+    @Impure
     public float getFloat(String id) {
     	if (! contains(id)) throw new UnspecifiedParameterException(id);
         return (((Float) getObject(id)).floatValue());
@@ -698,6 +748,8 @@ public class JSAPResult implements ExceptionMap {
      * @see #getFloat(String)
      * @see #getFloatArray(String)
      */
+    @Pure
+    @Impure
     public float getFloat(String id, float defaultValue) {
         Float result = (Float) getObject(id);
         return ((result == null) ? defaultValue : result.floatValue());
@@ -715,6 +767,7 @@ public class JSAPResult implements ExceptionMap {
      * @see #getFloat(String)
      * @see #getFloat(String,float)
      */
+    @Impure
     public float[] getFloatArray(String id) {
         Float[] tmp = (Float[]) getObjectArray(id, new Float[0]);
         int tmplength = tmp.length;
@@ -732,6 +785,8 @@ public class JSAPResult implements ExceptionMap {
      * @see #getString(String,String)
      * @see #getStringArray(String)
      */
+    @Pure
+    @Impure
     public String getString(String id) {
         return ((String) getObject(id));
     }
@@ -756,6 +811,8 @@ public class JSAPResult implements ExceptionMap {
      * @see #getString(String)
      * @see #getStringArray(String)
      */
+    @Pure
+    @Impure
     public String getString(String id, String defaultValue) {
         String result = (String) getObject(id);
         return ((result == null) ? defaultValue : result);
@@ -773,6 +830,8 @@ public class JSAPResult implements ExceptionMap {
      * @see #getString(String)
      * @see #getString(String,String)
      */
+    @SideEffectFree
+    @Impure
     public String[] getStringArray(String id) {
         return ((String[]) getObjectArray(id, new String[0]));
     }
@@ -785,6 +844,8 @@ public class JSAPResult implements ExceptionMap {
      * @see #getBigDecimalArray(String)
      * @see java.math.BigDecimal
      */
+    @Pure
+    @Impure
     public BigDecimal getBigDecimal(String id) {
         return ((BigDecimal) getObject(id));
     }
@@ -810,6 +871,8 @@ public class JSAPResult implements ExceptionMap {
      * @see #getBigDecimalArray(String)
      * @see java.math.BigDecimal
      */
+    @Pure
+    @Impure
     public BigDecimal getBigDecimal(String id, BigDecimal defaultValue) {
         BigDecimal result = (BigDecimal) getObject(id);
         return ((result == null) ? defaultValue : result);
@@ -828,6 +891,8 @@ public class JSAPResult implements ExceptionMap {
      * @see #getBigDecimal(String,BigDecimal)
      * @see java.math.BigDecimal
      */
+    @SideEffectFree
+    @Impure
     public BigDecimal[] getBigDecimalArray(String id) {
         return ((BigDecimal[]) getObjectArray(id, new BigDecimal[0]));
     }
@@ -840,6 +905,8 @@ public class JSAPResult implements ExceptionMap {
      * @see #getBigIntegerArray(String)
      * @see java.math.BigInteger
      */
+    @Pure
+    @Impure
     public BigInteger getBigInteger(String id) {
         return ((BigInteger) getObject(id));
     }
@@ -865,6 +932,8 @@ public class JSAPResult implements ExceptionMap {
      * @see #getBigIntegerArray(String)
      * @see java.math.BigInteger
      */
+    @Pure
+    @Impure
     public BigInteger getBigInteger(String id, BigInteger defaultValue) {
         BigInteger result = (BigInteger) getObject(id);
         return ((result == null) ? defaultValue : result);
@@ -883,6 +952,8 @@ public class JSAPResult implements ExceptionMap {
      * @see #getBigInteger(String,BigInteger)
      * @see java.math.BigInteger
      */
+    @SideEffectFree
+    @Impure
     public BigInteger[] getBigIntegerArray(String id) {
         return ((BigInteger[]) getObjectArray(id, new BigInteger[0]));
     }
@@ -895,6 +966,8 @@ public class JSAPResult implements ExceptionMap {
      * @see #getClassArray(String)
      * @see java.lang.Class
      */
+    @Pure
+    @Impure
     public Class getClass(String id) {
         return ((Class) getObject(id));
     }
@@ -920,6 +993,8 @@ public class JSAPResult implements ExceptionMap {
      * @see #getClassArray(String)
      * @see java.lang.Class
      */
+    @Pure
+    @Impure
     public Class getClass(String id, Class defaultValue) {
         Class result = (Class) getObject(id);
         return ((result == null) ? defaultValue : result);
@@ -938,6 +1013,8 @@ public class JSAPResult implements ExceptionMap {
      * @see #getClass(String,Class)
      * @see java.lang.Class
      */
+    @SideEffectFree
+    @Impure
     public Class[] getClassArray(String id) {
         return ((Class[]) getObjectArray(id, new Class[0]));
     }
@@ -950,6 +1027,8 @@ public class JSAPResult implements ExceptionMap {
      * @see #getInetAddressArray(String)
      * @see java.net.InetAddress
      */
+    @Pure
+    @Impure
     public InetAddress getInetAddress(String id) {
         return ((InetAddress) getObject(id));
     }
@@ -974,6 +1053,8 @@ public class JSAPResult implements ExceptionMap {
      * @see #getInetAddressArray(String)
      * @see java.net.InetAddress
      */
+    @Pure
+    @Impure
     public InetAddress getInetAddress(String id, InetAddress defaultValue) {
         InetAddress result = (InetAddress) getObject(id);
         return ((result == null) ? defaultValue : result);
@@ -992,6 +1073,8 @@ public class JSAPResult implements ExceptionMap {
      * @see #getInetAddress(String,InetAddress)
      * @see java.net.InetAddress
      */
+    @SideEffectFree
+    @Impure
     public InetAddress[] getInetAddressArray(String id) {
         return ((InetAddress[]) getObjectArray(id, new InetAddress[0]));
     }
@@ -1004,6 +1087,8 @@ public class JSAPResult implements ExceptionMap {
      * @see #getPackageArray(String)
      * @see java.lang.Package
      */
+    @Pure
+    @Impure
     public Package getPackage(String id) {
         return ((Package) getObject(id));
     }
@@ -1029,6 +1114,8 @@ public class JSAPResult implements ExceptionMap {
      * @see #getPackageArray(String)
      * @see java.lang.Package
      */
+    @Pure
+    @Impure
     public Package getPackage(String id, Package defaultValue) {
         Package result = (Package) getObject(id);
         return ((result == null) ? defaultValue : result);
@@ -1047,6 +1134,8 @@ public class JSAPResult implements ExceptionMap {
      * @see #getPackage(String,Package)
      * @see java.lang.Package
      */
+    @SideEffectFree
+    @Impure
     public Package[] getPackageArray(String id) {
         return ((Package[]) getObjectArray(id, new Package[0]));
     }
@@ -1059,6 +1148,8 @@ public class JSAPResult implements ExceptionMap {
      * @see #getURLArray(String)
      * @see java.net.URL
      */
+    @Pure
+    @Impure
     public URL getURL(String id) {
         return ((URL) getObject(id));
     }
@@ -1084,6 +1175,8 @@ public class JSAPResult implements ExceptionMap {
      * @see #getURLArray(String)
      * @see java.net.URL
      */
+    @Pure
+    @Impure
     public URL getURL(String id, URL defaultValue) {
         URL result = (URL) getObject(id);
         return ((result == null) ? defaultValue : result);
@@ -1102,6 +1195,8 @@ public class JSAPResult implements ExceptionMap {
      * @see #getURL(String,URL)
      * @see java.net.URL
      */
+    @SideEffectFree
+    @Impure
     public URL[] getURLArray(String id) {
         return ((URL[]) getObjectArray(id, new URL[0]));
     }
@@ -1114,6 +1209,8 @@ public class JSAPResult implements ExceptionMap {
      * @see #getColorArray(String)
      * @see java.awt.Color
      */
+    @Pure
+    @Impure
     public Color getColor(String id) {
         return ((Color) getObject(id));
     }
@@ -1126,6 +1223,8 @@ public class JSAPResult implements ExceptionMap {
      * @see #getFileArray(String)
      * @see java.io.File
      */
+    @Pure
+    @Impure
     public File getFile(String id) {
     	return ((File) getObject(id));
     }
@@ -1151,6 +1250,8 @@ public class JSAPResult implements ExceptionMap {
      * @see #getColorArray(String)
      * @see java.awt.Color
      */
+    @Pure
+    @Impure
     public Color getColor(String id, Color defaultValue) {
         Color result = (Color) getObject(id);
         return ((result == null) ? defaultValue : result);
@@ -1177,6 +1278,8 @@ public class JSAPResult implements ExceptionMap {
      * @see #getFileArray(String)
      * @see java.io.File
      */
+    @Pure
+    @Impure
     public File getFile(String id, File defaultValue) {
     	File result = (File) getObject(id);
         return ((result == null) ? defaultValue : result);
@@ -1195,6 +1298,8 @@ public class JSAPResult implements ExceptionMap {
      * @see #getColor(String,Color)
      * @see java.awt.Color
      */
+    @SideEffectFree
+    @Impure
     public Color[] getColorArray(String id) {
         return ((Color[]) getObjectArray(id, new Color[0]));
     }
@@ -1212,6 +1317,8 @@ public class JSAPResult implements ExceptionMap {
      * @see #getFile(String,File)
      * @see java.io.File
      */
+    @SideEffectFree
+    @Impure
     public File[] getFileArray(String id) {
         return ((File[]) getObjectArray(id, new File[0]));
     }
@@ -1223,6 +1330,8 @@ public class JSAPResult implements ExceptionMap {
      * @see #getDateArray(String)
      * @see java.util.Date
      */
+    @Pure
+    @Impure
     public Date getDate(String id) {
         return ((Date) getObject(id));
     }
@@ -1248,6 +1357,8 @@ public class JSAPResult implements ExceptionMap {
      * @see #getDateArray(String)
      * @see java.util.Date
      */
+    @Pure
+    @Impure
     public Date getDate(String id, Date defaultValue) {
         Date result = (Date) getObject(id);
         return ((result == null) ? defaultValue : result);
@@ -1266,6 +1377,8 @@ public class JSAPResult implements ExceptionMap {
      * @see #getDate(String,Date)
      * @see java.util.Date
      */
+    @SideEffectFree
+    @Impure
     public Date[] getDateArray(String id) {
         return ((Date[]) getObjectArray(id, new Date[0]));
     }
@@ -1283,6 +1396,7 @@ public class JSAPResult implements ExceptionMap {
      * exceptions are associated with the specified ID.
      * @see com.martiansoftware.jsap.ExceptionMap#getException(String)
      */
+    @Pure
     public Exception getException(String id) {
         Exception result = null;
         List el = (List) allExceptions.get(id);
@@ -1305,6 +1419,7 @@ public class JSAPResult implements ExceptionMap {
      * specified parameter ID.
      * @see com.martiansoftware.jsap.ExceptionMap#getExceptionArray(String)
      */
+    @SideEffectFree
     public Exception[] getExceptionArray(String id) {
         Exception[] result = new Exception[0];
         List el = (List) allExceptions.get(id);
@@ -1324,6 +1439,7 @@ public class JSAPResult implements ExceptionMap {
      * @return an Iterator over ALL exceptions associated with the specified
      * parameter ID
      */
+    @SideEffectFree
     public Iterator getExceptionIterator(String id) {
         List el = (List) allExceptions.get(id);
         if (el == null) {
@@ -1337,6 +1453,7 @@ public class JSAPResult implements ExceptionMap {
      * If no errors occured, the iterator will be empty.
      * @return an iterator over all error messages generated during parsing.
      */
+    @SideEffectFree
     public Iterator getErrorMessageIterator() {
         return (chronologicalErrorMessages.iterator());
     }
@@ -1351,6 +1468,7 @@ public class JSAPResult implements ExceptionMap {
      * @return an Iterator over the IDs of all parameters with associated
      * exceptions.
      */
+    @SideEffectFree
     public Iterator getBadParameterIDIterator() {
         return (allExceptions.keySet().iterator());
     }
@@ -1366,6 +1484,7 @@ public class JSAPResult implements ExceptionMap {
      * JSAPResult
      * was successful.
      */
+    @Pure
     public boolean success() {
         return (allExceptions.size() == 0);
     }
@@ -1376,6 +1495,7 @@ public class JSAPResult implements ExceptionMap {
      * @param qsid the ID of the QualifiedSwitch
      * @param present boolean indicating whether the QualifiedSwitch is present
      */
+    @Impure
     void registerQualifiedSwitch(String qsid, boolean present) {
     	qualifiedSwitches.put(qsid, new Boolean(present));
     }

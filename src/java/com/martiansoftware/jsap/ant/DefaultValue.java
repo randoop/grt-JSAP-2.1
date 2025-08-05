@@ -5,6 +5,8 @@
  */
 
 package com.martiansoftware.jsap.ant;
+import org.checkerframework.dataflow.qual.Pure;
+import org.checkerframework.dataflow.qual.Impure;
 
 /**
  * Provides a means of specifying default values for the jsap task containing
@@ -26,6 +28,7 @@ public class DefaultValue {
      * Sets the default value.
      * @param text the default value.
      */
+    @Impure
     public void addText(String text) {
         this.value = text;
     }
@@ -34,6 +37,7 @@ public class DefaultValue {
      * Returns the default value.
      * @return the default value.
      */
+    @Pure
     public String getValue() {
         return (value);
     }

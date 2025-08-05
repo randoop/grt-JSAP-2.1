@@ -5,6 +5,8 @@
  */
 
 package com.martiansoftware.jsap;
+import org.checkerframework.dataflow.qual.SideEffectFree;
+import org.checkerframework.dataflow.qual.Impure;
 
 /**
  * An exception indicating that a syntax error was encountered in the argument
@@ -18,6 +20,8 @@ public class SyntaxException extends JSAPException {
      * Creates a new SyntaxException with the specified message.
      * @param msg a description of the syntax problem.
      */
+    @SideEffectFree
+    @Impure
     public SyntaxException(String msg) {
         super(msg);
     }

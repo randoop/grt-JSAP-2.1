@@ -6,6 +6,8 @@
 
 package com.martiansoftware.jsap.stringparsers;
 
+import org.checkerframework.dataflow.qual.Impure;
+import org.checkerframework.dataflow.qual.Pure;
 import com.martiansoftware.jsap.StringParser;
 import com.martiansoftware.jsap.ParseException;
 import java.net.InetAddress;
@@ -36,6 +38,7 @@ public class InetAddressStringParser extends StringParser {
 	 * @return a {@link InetAddressStringParser}.
 	 */
 
+    @Pure
     public static InetAddressStringParser getParser() {
 		return INSTANCE;
 	}
@@ -44,6 +47,7 @@ public class InetAddressStringParser extends StringParser {
      * Creates a new InetAddressStringParser.
      * @deprecated Use {@link #getParser()} or, even better, {@link com.martiansoftware.jsap.JSAP#INETADDRESS_PARSER}.
      */
+    @Impure
     public InetAddressStringParser() {
         super();
     }
@@ -63,6 +67,7 @@ public class InetAddressStringParser extends StringParser {
      * @see java.net InetAddress
      * @see com.martiansoftware.jsap.StringParser#parse(String)
      */
+    @Impure
     public Object parse(String arg) throws ParseException {
         InetAddress result = null;
         try {

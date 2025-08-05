@@ -6,6 +6,9 @@
 
 package com.martiansoftware.jsap.stringparsers;
 
+import org.checkerframework.dataflow.qual.SideEffectFree;
+import org.checkerframework.dataflow.qual.Pure;
+import org.checkerframework.dataflow.qual.Impure;
 import java.util.Arrays;
 import java.util.StringTokenizer;
 import com.martiansoftware.jsap.StringParser;
@@ -49,6 +52,7 @@ public class EnumeratedStringParser extends StringParser {
 	 * @throws IllegalArgumentException if the option value string has wrong format
 	 *         or is empty
 	 */
+	@Impure
 	public static EnumeratedStringParser getParser( String validOptionValues, boolean caseSensitive, boolean checkOptionChars ) throws IllegalArgumentException {
 		return new EnumeratedStringParser( validOptionValues, caseSensitive, checkOptionChars );
 	}
@@ -67,6 +71,7 @@ public class EnumeratedStringParser extends StringParser {
 	 *         or is empty
 	 * @deprecated use {@link #getParser(String, boolean, boolean)}.
 	 */
+	@Impure
 	public EnumeratedStringParser(String validOptionValues, boolean caseSensitive, boolean checkOptionChars) throws IllegalArgumentException {
 		if (validOptionValues == null) {
 			throw new IllegalArgumentException("EnumeratedStringParser validOptions parameter is null");
@@ -119,6 +124,7 @@ public class EnumeratedStringParser extends StringParser {
 	 * @throws IllegalArgumentException if the option value string has wrong format
 	 *         or is empty
 	 */
+	@Impure
 	public static EnumeratedStringParser getParser(String validOptionValues, boolean caseSensitive) throws IllegalArgumentException {
 		return new EnumeratedStringParser( validOptionValues, caseSensitive, true );
 	}
@@ -128,6 +134,7 @@ public class EnumeratedStringParser extends StringParser {
 	 * @deprecated use {@link #getParser(String, boolean)}.
 	 * 
 	 */
+	@Impure
 	public EnumeratedStringParser(String validOptionValues, boolean caseSensitive) throws IllegalArgumentException {
 		this(validOptionValues, caseSensitive, true);
 	}
@@ -146,6 +153,7 @@ public class EnumeratedStringParser extends StringParser {
 	 * @throws IllegalArgumentException if the option value string has wrong format
 	 *         or is empty
 	 */
+	@Impure
 	public static EnumeratedStringParser getParser(String validOptionValues) throws IllegalArgumentException {
 		return new EnumeratedStringParser( validOptionValues, false, true );
 	}
@@ -155,6 +163,7 @@ public class EnumeratedStringParser extends StringParser {
 	 * Constructs a new instance of EnumeratedStringParser.
 	 * @deprecated use {@link #getParser(String)}.
 	 */
+	@Impure
 	public EnumeratedStringParser(String validOptionValues) throws IllegalArgumentException {
 		this(validOptionValues, false, true);
 	}
@@ -169,6 +178,8 @@ public class EnumeratedStringParser extends StringParser {
 	 * @return the String resulting from the parsed argument.
 	 * @throws ParseException if the specified argument cannot be parsed.
 	 */
+	@SideEffectFree
+	@Impure
 	public Object parse(String arg) throws ParseException {
 		if (arg == null) {
 			return null;
@@ -202,6 +213,7 @@ public class EnumeratedStringParser extends StringParser {
 	 * 
 	 * @return true, if the value contains only valid chars, false otherwise
 	 */
+	@Pure
 	protected boolean isValidOptionName(String name) {
 		if (!checkOptionChars) {
 			return true;

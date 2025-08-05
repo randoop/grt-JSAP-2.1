@@ -6,6 +6,7 @@
 
 package com.martiansoftware.jsap;
 
+import org.checkerframework.dataflow.qual.Impure;
 import junit.framework.Test;
 import junit.framework.TestCase;
 import junit.framework.TestSuite;
@@ -20,6 +21,7 @@ public class TestJSAPConfiguration extends TestCase {
      * Returns a suite of tests defined by this class.
      * @return a suite of tests defined by this class.
      */
+    @Impure
     public static Test suite() {
         return (new TestSuite(TestJSAPConfiguration.class));
     }
@@ -29,6 +31,7 @@ public class TestJSAPConfiguration extends TestCase {
      * registered
      * parameters, retrieving parameters, etc.
      */
+    @Impure
     public void testConfigurationGymnastics() {
         JSAP config = new JSAP();
         FlaggedOption option = new FlaggedOption("testOption");

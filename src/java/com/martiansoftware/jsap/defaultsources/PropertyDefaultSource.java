@@ -6,6 +6,8 @@
 
 package com.martiansoftware.jsap.defaultsources;
 
+import org.checkerframework.dataflow.qual.Impure;
+import org.checkerframework.dataflow.qual.SideEffectFree;
 import com.martiansoftware.jsap.DefaultSource;
 import com.martiansoftware.jsap.Defaults;
 import com.martiansoftware.jsap.IDMap;
@@ -99,6 +101,7 @@ public class PropertyDefaultSource implements DefaultSource {
      * if you want to ignore any exceptions (e.g., specified file does not
      * exist).
      */
+    @SideEffectFree
     public PropertyDefaultSource(
         String propertyFileName,
         boolean throwIOExceptions) {
@@ -112,6 +115,7 @@ public class PropertyDefaultSource implements DefaultSource {
      * object.
      * @param properties the Properties object containing the default values.
      */
+    @SideEffectFree
     public PropertyDefaultSource(Properties properties) {
         this.loadFromProperties = true;
         this.properties = properties;
@@ -124,6 +128,7 @@ public class PropertyDefaultSource implements DefaultSource {
      * @param throwIOExceptions if true, any encountered IOExceptions will be
      * re-thrown.
      */
+    @SideEffectFree
     public PropertyDefaultSource(InputStream in, boolean throwIOExceptions) {
         this.loadFromInputStream = true;
         this.in = in;
@@ -139,6 +144,7 @@ public class PropertyDefaultSource implements DefaultSource {
      * PropertyDefaultSource is configured to throw
      * IOExceptions.
      */
+    @Impure
     private Properties getProperties() throws IOException {
         if (!loaded) {
             try {
@@ -184,6 +190,7 @@ public class PropertyDefaultSource implements DefaultSource {
      * @return a Defaults object based upon this PropertyDefaultSource's
      * properties and the specified IDMap.
      */
+    @Impure
     public Defaults getDefaults(IDMap idMap, ExceptionMap exceptionMap) {
         Defaults defaults = new Defaults();
         try {

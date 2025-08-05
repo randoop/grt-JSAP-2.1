@@ -5,6 +5,8 @@
  */
 package com.martiansoftware.jsap.xml;
 
+import org.checkerframework.dataflow.qual.Impure;
+import org.checkerframework.dataflow.qual.Pure;
 import java.util.Iterator;
 import java.util.List;
 
@@ -23,22 +25,27 @@ class StringParserConfig {
 	String classname = null;
 	List properties = null;
 
+	@Pure
 	public String getClassname() {
 		return classname;
 	}
 
+	@Impure
 	public void setClassname(String classname) {
 		this.classname = classname;
 	}
 
+	@Pure
 	public List getProperties() {
 		return properties;
 	}
 
+	@Impure
 	public void setProperties(List properties) {
 		this.properties = properties;
 	}
 
+	@Impure
 	public StringParser getConfiguredStringParser() {
 		try {
 			StringParser result = null;

@@ -6,6 +6,8 @@
 
 package com.martiansoftware.jsap.stringparsers;
 
+import org.checkerframework.dataflow.qual.Impure;
+import org.checkerframework.dataflow.qual.Pure;
 import com.martiansoftware.jsap.StringParser;
 import com.martiansoftware.jsap.ParseException;
 import java.net.URL;
@@ -35,6 +37,7 @@ public class URLStringParser extends StringParser {
 	 * @return a {@link URLStringParser}.
 	 */
 
+    @Pure
     public static URLStringParser getParser() {
 		return INSTANCE;
 	}
@@ -43,6 +46,7 @@ public class URLStringParser extends StringParser {
      * Creates a new URLStringParser.
      * @deprecated Use {@link #getParser()} or, even better, {@link com.martiansoftware.jsap.JSAP#URL_PARSER}.
      */
+    @Impure
     public URLStringParser() {
         super();
     }
@@ -61,6 +65,7 @@ public class URLStringParser extends StringParser {
      * @see java.net URL
      * @see com.martiansoftware.jsap.StringParser#parse(String)
      */
+    @Impure
     public Object parse(String arg) throws ParseException {
         URL result = null;
         try {

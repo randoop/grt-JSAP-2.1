@@ -6,6 +6,8 @@
 
 package com.martiansoftware.jsap.ant;
 
+import org.checkerframework.dataflow.qual.Impure;
+import org.checkerframework.dataflow.qual.Pure;
 import java.io.PrintStream;
 
 import com.martiansoftware.jsap.Parameter;
@@ -38,6 +40,7 @@ public class SwitchConfiguration extends ParameterConfiguration {
     /**
      * Creates a new SwitchConfiguration.
      */
+    @Impure
     public SwitchConfiguration() {
         super();
     }
@@ -46,6 +49,7 @@ public class SwitchConfiguration extends ParameterConfiguration {
      * Sets the short flag for this switch.
      * @param shortFlag the short flag for this switch.
      */
+    @Impure
     public void setShortflag(char shortFlag) {
         this.shortFlag = shortFlag;
     }
@@ -54,6 +58,7 @@ public class SwitchConfiguration extends ParameterConfiguration {
      * Returns the short flag for this switch.
      * @return the short flag for this switch.
      */
+    @Pure
     public char getShortflag() {
         return (shortFlag);
     }
@@ -62,6 +67,7 @@ public class SwitchConfiguration extends ParameterConfiguration {
      * Sets the long flag for this switch.
      * @param longFlag the long flag for this switch.
      */
+    @Impure
     public void setLongflag(String longFlag) {
         this.longFlag = longFlag;
     }
@@ -70,6 +76,7 @@ public class SwitchConfiguration extends ParameterConfiguration {
      * Returns the long flag for this switch.
      * @return the long flag for this switch.
      */
+    @Pure
     public String getLongflag() {
         return (longFlag);
     }
@@ -78,6 +85,7 @@ public class SwitchConfiguration extends ParameterConfiguration {
      * Returns a Switch configured according to this configuration.
      * @return a Switch configured according to this configuration.
      */
+    @Impure
     public Parameter getParameter() {
         Switch result = new Switch(this.getId());
         result.setShortFlag(this.getShortflag());
@@ -93,6 +101,7 @@ public class SwitchConfiguration extends ParameterConfiguration {
      * @param methodName the name of the method to generate
      * @param out the PrintStream to which the generated java will be written
      */
+    @Impure
     public void createMethod(String methodName, PrintStream out) {
 
         out.println("    private Switch " + methodName + "() {");

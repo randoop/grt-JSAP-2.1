@@ -6,6 +6,9 @@
 
 package com.martiansoftware.jsap.stringparsers;
 
+import org.checkerframework.dataflow.qual.SideEffectFree;
+import org.checkerframework.dataflow.qual.Impure;
+import org.checkerframework.dataflow.qual.Pure;
 import com.martiansoftware.jsap.StringParser;
 import com.martiansoftware.jsap.ParseException;
 
@@ -31,6 +34,7 @@ public class PackageStringParser extends StringParser {
 	 *  
 	 * @return a {@link PackageStringParser}.
 	 */
+    @Pure
     public static PackageStringParser getParser() {
 		return INSTANCE;
 	}
@@ -39,6 +43,7 @@ public class PackageStringParser extends StringParser {
      * Creates a new PackageStringParser
      * @deprecated Use {@link #getParser()} or, even better, {@link com.martiansoftware.jsap.JSAP#PACKAGE_PARSER}.
      */
+    @Impure
     public PackageStringParser() {
         super();
     }
@@ -58,6 +63,8 @@ public class PackageStringParser extends StringParser {
      * @see java.lang.Package
      * @see com.martiansoftware.jsap.StringParser#parse(String)
      */
+    @SideEffectFree
+    @Impure
     public Object parse(String arg) throws ParseException {
         Package result = Package.getPackage(arg);
         if (result == null) {

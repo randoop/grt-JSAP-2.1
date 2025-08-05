@@ -6,6 +6,7 @@
 
 package com.martiansoftware.jsap;
 
+import org.checkerframework.dataflow.qual.Impure;
 import junit.framework.Test;
 import junit.framework.TestCase;
 import junit.framework.TestSuite;
@@ -23,6 +24,7 @@ public class TestParser extends TestCase {
      * Returns a suite of tests defined by this class.
      * @return a suite of tests defined by this class.
      */
+    @Impure
     public static Test suite() {
         return (new TestSuite(TestParser.class));
     }
@@ -30,6 +32,7 @@ public class TestParser extends TestCase {
     /**
      * Tests the ability to parse when allowMultipleDeclarations is set to true.
      */
+    @Impure
     public void testMultipleDeclarations() {
         FlaggedOption opt = new FlaggedOption("flagged");
         opt.setShortFlag('f');
@@ -81,6 +84,7 @@ public class TestParser extends TestCase {
     /**
      * Tests the parser with both a String and an Integer option.
      */
+    @Impure
     public void testParser() {
         FlaggedOption opt = new FlaggedOption("flagged");
         opt.setShortFlag('f');

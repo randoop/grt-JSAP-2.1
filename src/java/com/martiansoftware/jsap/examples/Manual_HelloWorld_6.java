@@ -1,5 +1,6 @@
 package com.martiansoftware.jsap.examples;
 
+import org.checkerframework.dataflow.qual.Impure;
 import com.martiansoftware.jsap.FlaggedOption;
 import com.martiansoftware.jsap.JSAP;
 import com.martiansoftware.jsap.JSAPResult;
@@ -15,6 +16,7 @@ public class Manual_HelloWorld_6 {
 	 * @throws Exception for reasons made clear later in the manual.
 	 */
 	// @@snip:Manual_HelloWorld_6@@
+	@Impure
 	public static void main(String[] args) throws Exception {
 		JSAP jsap = new JSAP();
 		

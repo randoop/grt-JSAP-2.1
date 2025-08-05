@@ -5,6 +5,8 @@
  */
 package com.martiansoftware.jsap.xml;
 
+import org.checkerframework.dataflow.qual.Impure;
+import org.checkerframework.dataflow.qual.Pure;
 import com.martiansoftware.jsap.FlaggedOption;
 import com.martiansoftware.jsap.JSAP;
 import com.martiansoftware.jsap.Parameter;
@@ -23,50 +25,62 @@ class FlaggedOptionConfig extends FlaggedConfig {
 	private char listSeparator = JSAP.DEFAULT_LISTSEPARATOR;
 	private StringParserConfig stringParser = null;
 	private boolean required = JSAP.NOT_REQUIRED;
+	@Impure
 	public FlaggedOptionConfig() {
 		super();
 	}
 
+	@Pure
 	public boolean allowMultipleDeclarations() {
 		return allowMultipleDeclarations;
 	}
 
+	@Impure
 	public void setAllowMultipleDeclarations(boolean allowMultipleDeclarations) {
 		this.allowMultipleDeclarations = allowMultipleDeclarations;
 	}
 
+	@Pure
 	public boolean isList() {
 		return list;
 	}
 
+	@Impure
 	public void setList(boolean list) {
 		this.list = list;
 	}
 
+	@Pure
 	public char getListSeparator() {
 		return listSeparator;
 	}
 
+	@Impure
 	public void setListSeparator(char listSeparator) {
 		this.listSeparator = listSeparator;
 	}
 
+	@Pure
 	public boolean isRequired() {
 		return required;
 	}
 
+	@Impure
 	public void setRequired(boolean required) {
 		this.required = required;
 	}
 
+	@Pure
 	public StringParserConfig getStringParser() {
 		return stringParser;
 	}
 
+	@Impure
 	public void setStringParser(StringParserConfig stringParser) {
 		this.stringParser = stringParser;
 	}
 	
+	@Impure
 	protected void configure(FlaggedOption option) {
 		super.configure(option);
 		option.setUsageName(getUsageName());
@@ -83,6 +97,7 @@ class FlaggedOptionConfig extends FlaggedConfig {
 		}
 	}
 	
+	@Impure
 	public Parameter getConfiguredParameter() {
 		FlaggedOption result = new FlaggedOption(getId());
 		configure(result);

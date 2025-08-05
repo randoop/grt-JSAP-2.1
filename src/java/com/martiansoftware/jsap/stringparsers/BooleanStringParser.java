@@ -6,6 +6,8 @@
 
 package com.martiansoftware.jsap.stringparsers;
 
+import org.checkerframework.dataflow.qual.Impure;
+import org.checkerframework.dataflow.qual.Pure;
 import com.martiansoftware.jsap.StringParser;
 import com.martiansoftware.jsap.ParseException;
 
@@ -50,6 +52,7 @@ public class BooleanStringParser extends StringParser {
 	 * @return a {@link BooleanStringParser}.
 	 */
 
+    @Pure
     public static BooleanStringParser getParser() {
 		return INSTANCE;
 	}
@@ -58,6 +61,7 @@ public class BooleanStringParser extends StringParser {
      *  Creates a new BooleanStringParser
      * @deprecated Use {@link #getParser()} or, even better, {@link com.martiansoftware.jsap.JSAP#BOOLEAN_PARSER}.
      */
+    @Impure
     public BooleanStringParser() {
         super();
     }
@@ -88,6 +92,7 @@ public class BooleanStringParser extends StringParser {
      * @return a Boolean as described above.
      * @throws ParseException if none of the above cases are matched.
      */
+    @Impure
     public Object parse(String arg) throws ParseException {
         boolean result = false;
         if ((arg == null)

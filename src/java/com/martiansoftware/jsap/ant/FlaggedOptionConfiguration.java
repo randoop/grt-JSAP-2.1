@@ -6,6 +6,8 @@
 
 package com.martiansoftware.jsap.ant;
 
+import org.checkerframework.dataflow.qual.Impure;
+import org.checkerframework.dataflow.qual.Pure;
 import java.io.PrintStream;
 
 import com.martiansoftware.jsap.Parameter;
@@ -49,6 +51,7 @@ public class FlaggedOptionConfiguration extends OptionConfiguration {
     /**
      * Creates a new FlaggedOptionConfiguration.
      */
+    @Impure
     public FlaggedOptionConfiguration() {
         super();
     }
@@ -57,6 +60,7 @@ public class FlaggedOptionConfiguration extends OptionConfiguration {
      * Sets the short flag for this option.
      * @param shortFlag the short flag for this option.
      */
+    @Impure
     public void setShortflag(char shortFlag) {
         this.shortFlag = shortFlag;
     }
@@ -65,6 +69,7 @@ public class FlaggedOptionConfiguration extends OptionConfiguration {
      * Returns the short flag for this option.
      * @return the short flag for this option.
      */
+    @Pure
     public char getShortflag() {
         return (shortFlag);
     }
@@ -73,6 +78,7 @@ public class FlaggedOptionConfiguration extends OptionConfiguration {
      * Sets the long flag for this option.
      * @param longFlag the long flag for this option.
      */
+    @Impure
     public void setLongflag(String longFlag) {
         this.longFlag = longFlag;
     }
@@ -81,6 +87,7 @@ public class FlaggedOptionConfiguration extends OptionConfiguration {
      * Returns the long flag for this option.
      * @return the long flag for this option.
      */
+    @Pure
     public String getLongflag() {
         return (longFlag);
     }
@@ -92,6 +99,7 @@ public class FlaggedOptionConfiguration extends OptionConfiguration {
      * multiple times on the same
      * command line.
      */
+    @Impure
     public void setAllowmultipledeclarations(
     	boolean allowMultipleDeclarations) {
 
@@ -103,6 +111,7 @@ public class FlaggedOptionConfiguration extends OptionConfiguration {
      * Returns a FlaggedOption preconfigured according to this configuration.
      * @return a FlaggedOption preconfigured according to this configuration.
      */
+    @Impure
     public Parameter getParameter() {
         FlaggedOption result = new FlaggedOption(this.getId());
 
@@ -129,6 +138,7 @@ public class FlaggedOptionConfiguration extends OptionConfiguration {
      * @param out the PrintStream to which the java source for the method
      * should be written.
      */
+    @Impure
     public void createMethod(String methodName, PrintStream out) {
 
         out.println("    private FlaggedOption " + methodName + "() {");

@@ -5,6 +5,9 @@
  */
 
 package com.martiansoftware.jsap;
+import org.checkerframework.dataflow.qual.SideEffectFree;
+import org.checkerframework.dataflow.qual.Pure;
+import org.checkerframework.dataflow.qual.Impure;
 
 /**
  * An exception indicating that a required parameter was missing from the
@@ -26,6 +29,8 @@ public class RequiredParameterMissingException extends JSAPException {
      * specified parameter.
      * @param paramID the unique ID of the parameter that was missing.
      */
+    @SideEffectFree
+    @Impure
     public RequiredParameterMissingException(String paramID) {
         super("Parameter '" + paramID + "' is required.");
         this.id = paramID;
@@ -35,6 +40,7 @@ public class RequiredParameterMissingException extends JSAPException {
      * Returns the unique ID of the parameter that was missing.
      * @return the unique ID of the parameter that was missing.
      */
+    @Pure
     public String getID() {
         return (this.id);
     }

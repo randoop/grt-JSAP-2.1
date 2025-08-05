@@ -5,6 +5,7 @@
  */
 package com.martiansoftware.jsap.xml;
 
+import org.checkerframework.dataflow.qual.Impure;
 import com.martiansoftware.jsap.Parameter;
 import com.martiansoftware.jsap.Switch;
 
@@ -17,6 +18,7 @@ import com.martiansoftware.jsap.Switch;
  */
 class SwitchConfig extends FlaggedConfig {
 
+	@Impure
 	public Parameter getConfiguredParameter() {
 		Switch result = new Switch(getId());
 		super.configure(result);

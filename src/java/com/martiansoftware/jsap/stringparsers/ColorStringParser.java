@@ -6,6 +6,9 @@
 
 package com.martiansoftware.jsap.stringparsers;
 
+import org.checkerframework.dataflow.qual.SideEffectFree;
+import org.checkerframework.dataflow.qual.Impure;
+import org.checkerframework.dataflow.qual.Pure;
 import com.martiansoftware.jsap.ParseException;
 import com.martiansoftware.jsap.StringParser;
 
@@ -53,6 +56,7 @@ public class ColorStringParser extends StringParser {
 	 * @return a {@link ColorStringParser}.
 	 */
 
+	@Pure
 	public static ColorStringParser getParser() {
 		return INSTANCE;
 	}
@@ -61,6 +65,7 @@ public class ColorStringParser extends StringParser {
      * Creates a new ColorStringParser.
      * @deprecated Use {@link #getParser()} or, even better, {@link com.martiansoftware.jsap.JSAP#COLOR_PARSER}.
      */
+    @Impure
     public ColorStringParser() {
         super();
     }
@@ -71,6 +76,8 @@ public class ColorStringParser extends StringParser {
      * @param s the ParseException's message.
      * @return a new ParseException with the specified message.
      */
+    @SideEffectFree
+    @Impure
     private ParseException colorException(String s) {
         return (
             new ParseException("Unable to convert '" + s + "' to a Color."));
@@ -83,6 +90,7 @@ public class ColorStringParser extends StringParser {
      * @throws ParseException if the specified String cannot be interpreted as
      * a Color.
      */
+    @Impure
     private Color parseHexColor(String hexString) throws ParseException {
         Color result = null;
         int hexLength = hexString.length();
@@ -112,6 +120,7 @@ public class ColorStringParser extends StringParser {
      * @throws ParseException if the specified String cannot be interpreted as
      * a Color.
      */
+    @Impure
     private Color parseFloatTuple(String floatString) throws ParseException {
         String[] tuple = tupleToArray(floatString);
         Color result = null;
@@ -138,6 +147,7 @@ public class ColorStringParser extends StringParser {
      * @throws ParseException if the specified String cannot be interpreted as
      * a Color.
      */
+    @Impure
     private Color parseIntTuple(String intString) throws ParseException {
         String[] tuple = tupleToArray(intString);
         Color result = null;
@@ -163,6 +173,8 @@ public class ColorStringParser extends StringParser {
      * @return a Color object based upon the specified color name.
      * @throws ParseException if the specified String is not a valid color name.
      */
+    @SideEffectFree
+    @Impure
     private Color parseColorName(String colorName) throws ParseException {
         Color result = null;
         if (colorName.equalsIgnoreCase("black")) {
@@ -202,6 +214,7 @@ public class ColorStringParser extends StringParser {
      * @throws ParseException if the specified String contains fewer than 3 or
      * more than 4 elements.
      */
+    @Impure
     private String[] tupleToArray(String s) throws ParseException {
         String[] result = null;
         StringTokenizer tokenizer = new StringTokenizer(s, ",", true);
@@ -255,6 +268,7 @@ public class ColorStringParser extends StringParser {
      * @throws ParseException if arg cannot be interpreted as a Color as
      * described above.
      */
+    @Impure
     public Object parse(String arg) throws ParseException {
         Color result = null;
         if (arg.charAt(0) == '#') {

@@ -6,6 +6,7 @@
 
 package com.martiansoftware.jsap.stringparsers;
 
+import org.checkerframework.dataflow.qual.Impure;
 import junit.framework.Test;
 import junit.framework.TestSuite;
 
@@ -20,6 +21,7 @@ public class TestAll {
      * Returns a suite of all tests in the stringparsers package.
      * @return a suite of all tests in the stringparsers package.
      */
+    @Impure
     public static Test suite() {
         TestSuite suite =
             new TestSuite("Test for com.martiansoftware.jsap.stringparsers");

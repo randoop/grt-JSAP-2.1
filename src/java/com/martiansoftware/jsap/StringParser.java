@@ -5,6 +5,7 @@
  */
 
 package com.martiansoftware.jsap;
+import org.checkerframework.dataflow.qual.Impure;
 
 /**
  * Class responsible for converting Strings into Objects.  Each subclass of
@@ -42,6 +43,7 @@ public abstract class StringParser {
      * @throws Exception if an initialization error occurs that should prevent
      * the Option containing this StringParser from being registered.
      */
+    @Impure
     public void setUp() throws Exception {
     }
 
@@ -55,6 +57,7 @@ public abstract class StringParser {
      * During
      * finalization, any registered Options are unregistered from a JSAP.
      */
+    @Impure
     public void tearDown() {
     }
 
@@ -73,6 +76,7 @@ public abstract class StringParser {
      * @return the Object resulting from the parsed argument.
      * @throws ParseException if the specified argument cannot be parsed.
      */
+    @Impure
     public abstract Object parse(String arg) throws ParseException;
 
 }

@@ -6,6 +6,9 @@
 
 package com.martiansoftware.jsap.ant;
 
+import org.checkerframework.dataflow.qual.Impure;
+import org.checkerframework.dataflow.qual.SideEffectFree;
+import org.checkerframework.dataflow.qual.Pure;
 import java.io.PrintStream;
 import java.util.Vector;
 
@@ -62,6 +65,7 @@ public abstract class OptionConfiguration extends ParameterConfiguration {
     /**
      * Creates a new OptionConfiguration.
      */
+    @Impure
     public OptionConfiguration() {
         super();
         parserProperties = new Vector();
@@ -71,6 +75,7 @@ public abstract class OptionConfiguration extends ParameterConfiguration {
      * Sets the StringParser for this option.
      * @param stringParser the StringParser for this option.
      */
+    @Impure
     public void setStringparser(String stringParser) {
         this.stringParser = stringParser;
     }
@@ -83,6 +88,7 @@ public abstract class OptionConfiguration extends ParameterConfiguration {
      * prior to returning.
      * @return the classname of the StringParser for this option.
      */
+    @Pure
     public String getStringparser() {
         String result = null;
         if (stringParser != null) {
@@ -100,6 +106,7 @@ public abstract class OptionConfiguration extends ParameterConfiguration {
      * Sets whether this option is required.
      * @param required if true, this option is required.
      */
+    @Impure
     public void setRequired(boolean required) {
         this.required = required;
     }
@@ -108,6 +115,7 @@ public abstract class OptionConfiguration extends ParameterConfiguration {
      * Returns a boolean indicating whether this option is required.
      * @return a boolean indicating whether this option is required.
      */
+    @Pure
     public boolean getRequired() {
         return (required);
     }
@@ -116,6 +124,7 @@ public abstract class OptionConfiguration extends ParameterConfiguration {
      * Sets whether this option is a list.
      * @param isList if true, this option is a list.
      */
+    @Impure
     public void setIslist(boolean isList) {
         this.isList = isList;
     }
@@ -124,6 +133,7 @@ public abstract class OptionConfiguration extends ParameterConfiguration {
      * Returns a boolean indicating whether this option is a list.
      * @return a boolean indicating whether this option is a list.
      */
+    @Pure
     public boolean getIslist() {
         return (isList);
     }
@@ -133,6 +143,7 @@ public abstract class OptionConfiguration extends ParameterConfiguration {
      * @param listSeparator the list separator character for this option, if it
      * is a list.
      */
+    @Impure
     public void setListseparator(char listSeparator) {
         declaredListSeparator = true;
         this.listSeparator = listSeparator;
@@ -142,6 +153,7 @@ public abstract class OptionConfiguration extends ParameterConfiguration {
      * Returns the list separator character for this option.
      * @return the list separator character for this option.
      */
+    @Pure
     public char getListseparator() {
         return (listSeparator);
     }
@@ -152,6 +164,7 @@ public abstract class OptionConfiguration extends ParameterConfiguration {
      * @return a boolean indicating whether the list separator character has
      * been specified by the user.
      */
+    @Pure
     public boolean declaredListSeparator() {
         return (declaredListSeparator);
     }
@@ -161,6 +174,7 @@ public abstract class OptionConfiguration extends ParameterConfiguration {
      * PropertyStringParser.
      * @param p the property to add.
      */
+    @Impure
     public void addConfiguredProperty(ParserProperty p) {
         parserProperties.add(p);
     }
@@ -173,6 +187,7 @@ public abstract class OptionConfiguration extends ParameterConfiguration {
      * PropertyStringParser, or null if no ParserProperties
      * are defined.
      */
+    @SideEffectFree
     public ParserProperty[] getParserProperties() {
         ParserProperty[] result = null;
         if (parserProperties.size() > 0) {
@@ -187,6 +202,8 @@ public abstract class OptionConfiguration extends ParameterConfiguration {
      * Returns a boolean indicating whether any ParserProperties are defined.
      * @return a boolean indicating whether any ParserProperties are defined.
      */
+    @SideEffectFree
+    @Impure
     public boolean hasProperties() {
         ParserProperty[] props = getParserProperties();
         return ((props != null) && (props.length > 0));
@@ -198,6 +215,7 @@ public abstract class OptionConfiguration extends ParameterConfiguration {
      * specified Option.
      * @param option the Option that should use the configured StringParser.
      */
+    @Impure
     protected void setupStringParser(Option option) {
         if (this.getStringparser() != null) {
             try {
@@ -247,6 +265,7 @@ public abstract class OptionConfiguration extends ParameterConfiguration {
      * @param objName the name of the object in the generated source code
      * @param out a PrintStream to which the source code should be written
      */
+    @Impure
     protected void createParentStatements(String objName, PrintStream out) {
         super.createParentStatements(objName, out);
         out.println(

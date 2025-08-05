@@ -6,6 +6,7 @@
 
 package com.martiansoftware.jsap;
 
+import org.checkerframework.dataflow.qual.Impure;
 import java.util.List;
 
 import junit.framework.Test;
@@ -24,6 +25,7 @@ public class TestOption extends TestCase {
      * Returns a suite of tests defined by this class.
      * @return a suite of tests defined by this class.
      */
+    @Impure
     public static Test suite() {
         return (new TestSuite(TestOption.class));
     }
@@ -31,6 +33,7 @@ public class TestOption extends TestCase {
     /**
      * Tests the various setters and getters on an option.
      */
+    @Impure
     public void testSettersAndGetters() {
         FlaggedOption option = new FlaggedOption("testOption");
 
@@ -52,6 +55,7 @@ public class TestOption extends TestCase {
     /**
      * Tests the ability to parse via the option's parse() method.
      */
+    @Impure
     public void testParsing() {
         FlaggedOption option = new FlaggedOption("testOption");
 

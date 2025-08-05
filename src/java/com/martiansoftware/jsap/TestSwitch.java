@@ -6,6 +6,7 @@
 
 package com.martiansoftware.jsap;
 
+import org.checkerframework.dataflow.qual.Impure;
 import java.util.List;
 
 import junit.framework.Test;
@@ -22,6 +23,7 @@ public class TestSwitch extends TestCase {
      * Creates a new test case with the specified name.
      * @param name the name for this test case.
      */
+    @Impure
     public TestSwitch(String name) {
         super(name);
     }
@@ -30,6 +32,7 @@ public class TestSwitch extends TestCase {
      * Returns a suite of tests defined by this class
      * @return a suite of tests defined by this class
      */
+    @Impure
     public static Test suite() {
         return (new TestSuite(TestSwitch.class));
     }
@@ -37,6 +40,7 @@ public class TestSwitch extends TestCase {
     /**
      * Tests the ability to retrieve the Switch's ID.
      */
+    @Impure
     public void testID() {
         Switch mySwitch = new Switch("mySwitch");
         assertEquals("mySwitch", mySwitch.getID());
@@ -45,6 +49,7 @@ public class TestSwitch extends TestCase {
     /**
      * Tests the ability to set/get the Switch's short flag.
      */
+    @Impure
     public void testShortFlag() {
         Switch mySwitch = new Switch("mySwitch");
         mySwitch.setShortFlag('c');
@@ -55,6 +60,7 @@ public class TestSwitch extends TestCase {
     /**
      * Tests the ability to set/get the Switch's long flag.
      */
+    @Impure
     public void testLongFlag() {
         Switch mySwitch = new Switch("mySwitch");
         mySwitch.setLongFlag("thisIsMyLongFlag");
@@ -66,6 +72,7 @@ public class TestSwitch extends TestCase {
      * true boolean.
      * @param a the List to test.
      */
+    @Impure
     private void ensureTrueList(List a) {
         assertNotNull(a);
         assertEquals(1, a.size());
@@ -77,6 +84,7 @@ public class TestSwitch extends TestCase {
      * false boolean.
      * @param a the List to test.
      */
+    @Impure
     private void ensureFalseList(List a) {
         assertNotNull(a);
         assertEquals(1, a.size());
@@ -86,6 +94,7 @@ public class TestSwitch extends TestCase {
     /**
      * Tests the parsing ability of the Switch.
      */
+    @Impure
     public void testSwitchParse() {
         try {
             Switch mySwitch = new Switch("mySwitch");

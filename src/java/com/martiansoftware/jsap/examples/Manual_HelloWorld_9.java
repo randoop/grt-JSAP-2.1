@@ -6,6 +6,8 @@
  */
 package com.martiansoftware.jsap.examples;
 
+import org.checkerframework.dataflow.qual.Pure;
+import org.checkerframework.dataflow.qual.Impure;
 import com.martiansoftware.jsap.JSAP;
 import com.martiansoftware.jsap.JSAPResult;
 
@@ -18,6 +20,7 @@ import com.martiansoftware.jsap.JSAPResult;
 public class Manual_HelloWorld_9 {
 
 	// @@snip:Manual_HelloWorld_9@@
+	@Impure
 	public static void main(String[] args) throws Exception {
 		JSAP jsap = new JSAP(Manual_HelloWorld_9.class.getResource("Manual_HelloWorld_9.jsap"));
 		
@@ -61,6 +64,7 @@ public class Manual_HelloWorld_9 {
 		}
 	}
 	
+	@Pure
 	private static String getVerboseHello(String language) {
 		if ((language == null) || "en".equalsIgnoreCase(language)) {
 			return("Hello");

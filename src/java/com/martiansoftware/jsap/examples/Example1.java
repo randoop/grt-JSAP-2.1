@@ -6,6 +6,7 @@
 
 package com.martiansoftware.jsap.examples;
 
+import org.checkerframework.dataflow.qual.Impure;
 import com.martiansoftware.jsap.FlaggedOption;
 import com.martiansoftware.jsap.JSAP;
 import com.martiansoftware.jsap.Switch;
@@ -19,6 +20,7 @@ import com.martiansoftware.jsap.UnflaggedOption;
  */
 public class Example1 {
 
+    @Impure
     public static void main(String[] args) throws Exception {
         JSAP jsap = new JSAP();
 

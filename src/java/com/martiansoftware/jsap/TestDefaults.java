@@ -6,6 +6,7 @@
 
 package com.martiansoftware.jsap;
 
+import org.checkerframework.dataflow.qual.Impure;
 import java.io.BufferedOutputStream;
 import java.io.File;
 import java.io.FileOutputStream;
@@ -34,6 +35,7 @@ public class TestDefaults extends TestCase {
      * Returns the tests defined in this class.
      * @return the tests defined in this class.
      */
+    @Impure
     public static Test suite() {
         return (new TestSuite(TestDefaults.class));
     }
@@ -41,6 +43,7 @@ public class TestDefaults extends TestCase {
     /**
      * Ensures that the setUp() method was successful.
      */
+    @Impure
     public void testConfig() {
         Switch b = (Switch) jsap.getByID("b");
         assertNotNull(b);
@@ -52,6 +55,7 @@ public class TestDefaults extends TestCase {
     /**
      * Tests the parameter-level defaults.
      */
+    @Impure
     public void testSimpleDefault() {
         assertNotNull(jsap);
 
@@ -77,6 +81,7 @@ public class TestDefaults extends TestCase {
     /**
      * Another test of parameter-level defaults.
      */
+    @Impure
     public void testDefaults2() {
         assertNotNull(jsap);
         String[] args = { "-b", "--field1", "HELLO" };
@@ -92,6 +97,7 @@ public class TestDefaults extends TestCase {
     /**
      * Tests JSAP's enforcing of required parameters.
      */
+    @Impure
     public void testRequired() {
         FlaggedOption requiredOption = new FlaggedOption("required");
         requiredOption.setRequired(true);
@@ -140,6 +146,7 @@ public class TestDefaults extends TestCase {
     /**
      * Tests a single level of property defaults.
      */
+    @Impure
     public void testOneLevelDefaults() {
         try {
             File propertyTest = File.createTempFile("jsap-", ".properties");
@@ -180,6 +187,7 @@ public class TestDefaults extends TestCase {
      * Configures the JSAP object for the tests.
      * @throws JSAPException if the JSAP object cannot be instantiated.
      */
+    @Impure
     public void setUp() throws JSAPException {
         // set up a command line parser for the syntax
         // [-a] [-b] [--field1 field1] [field2 field3 field4]
@@ -206,6 +214,7 @@ public class TestDefaults extends TestCase {
     /**
      * Cleans up the JSAP object.
      */
+    @Impure
     public void tearDown() {
         jsap = null;
     }

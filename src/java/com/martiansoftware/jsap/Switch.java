@@ -6,6 +6,8 @@
  
 package com.martiansoftware.jsap;
 
+import org.checkerframework.dataflow.qual.Impure;
+import org.checkerframework.dataflow.qual.Pure;
 import java.util.List;
 
 import com.martiansoftware.jsap.stringparsers.BooleanStringParser;
@@ -42,6 +44,7 @@ public class Switch extends Parameter implements Flagged {
 	 * Creates a new Switch with the specified unique ID.
 	 * @param id the unique ID for this Switch.
 	 */
+	@Impure
 	public Switch(String id) {
 		super(id);
 		setDefault("FALSE");
@@ -57,6 +60,7 @@ public class Switch extends Parameter implements Flagged {
 	 * JSAP.NO_LONGFLAG for none).
 	 * @param help the help text for this Switch (may be set to {@link JSAP#NO_HELP}for none).
 	 * */
+	@Impure
 	public Switch(String id, char shortFlag, String longFlag, String help) {
 		this(id);
 		setShortFlag(shortFlag);
@@ -73,6 +77,7 @@ public class Switch extends Parameter implements Flagged {
 	 * @param longFlag the long flag for this Switch (may be set to 
 	 * JSAP.NO_LONGFLAG for none).
 	 * */
+	@Impure
 	public Switch(String id, char shortFlag, String longFlag) {
 		this(id, shortFlag, longFlag, JSAP.NO_HELP);
 	}
@@ -83,6 +88,7 @@ public class Switch extends Parameter implements Flagged {
 	 * @param shortFlag the short flag for this Switch.
 	 * @return the modified Switch
 	 */
+	@Impure
 	public Switch setShortFlag(char shortFlag) {
 		enforceParameterLock();
 		this.shortFlag = shortFlag;
@@ -97,6 +103,7 @@ public class Switch extends Parameter implements Flagged {
 	 * flag, the
 	 * return value will be equal to JSAP.NO_SHORTFLAG.
 	 */
+	@Pure
 	public char getShortFlag() {
 		return (shortFlag);
 	}
@@ -109,6 +116,7 @@ public class Switch extends Parameter implements Flagged {
 	 * flag, the
 	 * return value will be null.
 	 */
+	@Pure
 	public Character getShortFlagCharacter() {
 		return ((shortFlag == '\0') ? null : new Character(shortFlag));
 	}
@@ -119,6 +127,7 @@ public class Switch extends Parameter implements Flagged {
 	 * @param longFlag the long flag for this Switch.
 	 * @return the modified Switch
 	 */
+	@Impure
 	public Switch setLongFlag(String longFlag) {
 		enforceParameterLock();
 		this.longFlag = longFlag;
@@ -133,6 +142,7 @@ public class Switch extends Parameter implements Flagged {
 	 * no long flag, the return
 	 * value will be equal to JSAP.NO_LONGFLAG.
 	 */
+	@Pure
 	public String getLongFlag() {
 		return (longFlag);
 	}
@@ -145,6 +155,7 @@ public class Switch extends Parameter implements Flagged {
 	 * @return an ArrayList containing a single Boolean.
 	 * @throws ParseException if the specified parameter cannot be parsed.
 	 */
+	@Impure
 	protected List parse(String arg) throws ParseException {
 		List result = new java.util.ArrayList(1);
 		result.add((BooleanStringParser.getParser()).parse(arg));
@@ -156,6 +167,7 @@ public class Switch extends Parameter implements Flagged {
 	 * @return usage instructions for this Switch based upon its current 
 	 * configuration.
 	 */
+	@Impure
 	public String getSyntax() {
 		StringBuffer buf = new StringBuffer();
 		boolean shortFlag = false;
@@ -185,6 +197,7 @@ public class Switch extends Parameter implements Flagged {
 	 * @param defaultValue the default value for this parameter.
 	 * @see #setDefault(String)
 	 */
+	@Impure
 	public Switch setDefault(String defaultValue) {
 		_setDefault(defaultValue);
 		return (this);
@@ -197,6 +210,7 @@ public class Switch extends Parameter implements Flagged {
 	 * @param defaultValues the default values for this parameter.
 	 * @see #setDefault(String)
 	 */
+	@Impure
 	public Switch setDefault(String[] defaultValues) {
 		_setDefault(defaultValues);
 		return (this);

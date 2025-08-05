@@ -6,6 +6,8 @@
 
 package com.martiansoftware.jsap;
 
+import org.checkerframework.dataflow.qual.SideEffectFree;
+import org.checkerframework.dataflow.qual.Impure;
 import com.martiansoftware.jsap.FlaggedOption;
 
 /**
@@ -80,6 +82,7 @@ public final class QualifiedSwitch extends FlaggedOption {
 	 * JSAP.NO_LONGFLAG for none).
 	 * @param help the help text for this option (may be set to {@link JSAP#NO_HELP} for none).
 	 */
+	@Impure
 	public QualifiedSwitch(
 			String id,
 			StringParser stringParser,
@@ -105,6 +108,7 @@ public final class QualifiedSwitch extends FlaggedOption {
 	 * @param longFlag the long flag for this option (may be set to
 	 * JSAP.NO_LONGFLAG for none).
 	 */
+	@Impure
 	public QualifiedSwitch(
 			String id,
 			StringParser stringParser,
@@ -122,6 +126,8 @@ public final class QualifiedSwitch extends FlaggedOption {
      * 
      * @param id the unique ID for this QualifiedSwitch.         
      */
+    @SideEffectFree
+    @Impure
     public QualifiedSwitch(String id) {
     	super(id);
     }   
@@ -131,6 +137,7 @@ public final class QualifiedSwitch extends FlaggedOption {
      * @return syntax instructions for this QualifiedSwitch based upon its current
      * configuration.
      */
+    @Impure
     public String getSyntax() {
     	StringBuffer result = new StringBuffer();
     	if (!required()) {

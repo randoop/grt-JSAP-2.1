@@ -5,6 +5,7 @@
  */
 
 package com.martiansoftware.jsap;
+import org.checkerframework.dataflow.qual.Pure;
 
 /**
  * <p>Marks an argument as being "flagged" - that is, as having its value on the
@@ -41,12 +42,14 @@ public interface Flagged {
      *  Returns the short flag for this object in the form of a char.
      *  @return the short flag for this object in the form of a char.
      */
+    @Pure
     char getShortFlag();
 
     /**
      *  Returns the short flag for this object in the form of a Character.
      *  @return the short flag for this object in the form of a Character.
      */
+    @Pure
     Character getShortFlagCharacter();
 
     //    /**
@@ -60,6 +63,7 @@ public interface Flagged {
      *  Returns the long flag for this object.
      *  @return the long flag for this object.
      */
+    @Pure
     String getLongFlag();
 
 }

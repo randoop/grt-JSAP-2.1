@@ -5,6 +5,9 @@
  */
 
 package com.martiansoftware.jsap;
+import org.checkerframework.dataflow.qual.SideEffectFree;
+import org.checkerframework.dataflow.qual.Pure;
+import org.checkerframework.dataflow.qual.Impure;
 
 /**
  * A class for aggregating exceptions thrown by JSAP's parsing process.  This
@@ -23,6 +26,7 @@ public interface ExceptionMap {
      * are associated.
      * @param exception the exception to associate with the specified key.
      */
+    @Impure
     void addException(String id, Exception exception);
 
     /**
@@ -34,6 +38,7 @@ public interface ExceptionMap {
      * @return the first exception associated with the specified ID, or null if
      * no exceptions are associated with the specified ID.
      */
+    @Pure
     Exception getException(String id);
 
     /**
@@ -47,6 +52,7 @@ public interface ExceptionMap {
      * or an empty (zero-length) array if no exceptions are associated with the
      * specified parameter ID.
      */
+    @SideEffectFree
     Exception[] getExceptionArray(String id);
 
 }
